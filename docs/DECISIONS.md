@@ -12,3 +12,7 @@ The repeated control task is removed everywhere. Grouping the controls solely by
 
 ## Pointing model
 The feedback controller predicts part of its own movement over the visual delay and cannot anticipate the replay. Independent reaches start at each previous target centre on a nine-target ring. This keeps starting conditions identical across methods. We use the true chord rather than the diameter. It is an ISO-style simulation, never a standards certification. We report failures to acquire separately and count them as misses. The effective endpoint is the actual virtual press or release before any rescue. A rescued selection cannot artificially tighten endpoint dispersion.
+
+## Before test unlock
+- The registered threshold procedure covers both task geometries and does not restrict its severity. The initial Moderate-only diagnostic yielded too few opportunities. Pool equal validation blocks across Off, Mild, Moderate and Severe under the locked procedure, with exactly the same paired seed schedule. Retain the original confidence and count requirements. Break acceptance-count ties in favor of the higher threshold.
+- A synthetic discontinuity test revealed ringing on a large position jump. Reset the learned filter for any displacement over 84 px in one model tick. Compare all learned candidates with this safeguard applied. Additional training configurations mix in diverse clean paths. The simulator remains untouched.

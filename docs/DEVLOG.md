@@ -8,3 +8,8 @@ The public archive's two readmes describe circles for test ID 2, unlike the UCI 
 
 ## Freeze of the unaided simulator
 Ran the controller with zero tremor and identity output only. A high spring gain made simulated throughput implausibly large. Reducing it placed throughput near the midpoint of the literature range while preserving the near-linear relation of difficulty and mean movement time. See results/calibration.json and scripts/calibrate.ts. No assistance had been scored and no model trained at this freeze.
+
+## Checkpoint A and first training run
+The classical preview was opened at the public Pages URL in fresh Chromium contexts at both desktop sizes. Pause, manual takeover and direct selection worked without post-load requests. Asked the author to try it. Generated randomized controller episodes with clean motion and mixtures from training files. Fitted three causal filters and three intent scorers on CPU. Cross-language parity passed. The highest-capacity filter exposed a problem on a discontinuous synthetic pointer jump. I will add diverse clean velocities and reset at implausibly large per-frame displacements before final selection.
+
+Moderate alone furnished very few empty-space validation misses. Eight candidate rescues are below the predeclared support floor. Use every severity for threshold selection, keep the floor and explicitly carry the uncertainty. No test result has been computed.

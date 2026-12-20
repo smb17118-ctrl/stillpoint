@@ -1,0 +1,260 @@
+{
+  "stage": "Checkpoint A · initial validation, before discontinuity handling",
+  "stabilizers": [
+    {
+      "name": "motion0",
+      "parameters": 1780,
+      "config": [
+        24,
+        40,
+        20,
+        1900,
+        0.004,
+        0.2
+      ],
+      "loss": 0.09437251091003418,
+      "miss": 0.12268518518518519,
+      "mt": 1.0680426954732511,
+      "tp": 3.977985471662381,
+      "lag": 18,
+      "distortion": 9.568308088632824,
+      "eligible": true
+    },
+    {
+      "name": "motion1",
+      "parameters": 4512,
+      "config": [
+        38,
+        64,
+        32,
+        3000,
+        0.003,
+        0.14
+      ],
+      "loss": 0.11178600043058395,
+      "miss": 0.043209876543209874,
+      "mt": 1.0752314814814816,
+      "tp": 4.185445009747143,
+      "lag": 20,
+      "distortion": 10.083193882437387,
+      "eligible": true
+    },
+    {
+      "name": "motion2",
+      "parameters": 7560,
+      "config": [
+        54,
+        80,
+        40,
+        3400,
+        0.003,
+        0.12
+      ],
+      "loss": 0.10214672237634659,
+      "miss": 0.02160493827160494,
+      "mt": 1.0759387860082303,
+      "tp": 4.2451238084496925,
+      "lag": 22,
+      "distortion": 11.482414279171005,
+      "eligible": true
+    }
+  ],
+  "intents": [
+    {
+      "name": "intent0",
+      "parameters": 369,
+      "config": [
+        16,
+        8,
+        1050
+      ],
+      "loss": 0.12998385727405548
+    },
+    {
+      "name": "intent1",
+      "parameters": 993,
+      "config": [
+        32,
+        16,
+        1500
+      ],
+      "loss": 0.09064342826604843
+    },
+    {
+      "name": "intent2",
+      "parameters": 1673,
+      "config": [
+        48,
+        20,
+        1800
+      ],
+      "loss": 0.08140015602111816
+    }
+  ],
+  "moderateOnly": {
+    "attempts": 1944,
+    "empty": 12,
+    "selected": {
+      "threshold": 1.01,
+      "rescues": 0,
+      "wrong": 0
+    },
+    "grid": [
+      {
+        "threshold": 0.7,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.71,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.72,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.73,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.74,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.75,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.76,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.77,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.78,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.79,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.8,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.81,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.82,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.83,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.84,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.85,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.86,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.87,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.88,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.89,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.9,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.91,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.92,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.93,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.94,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.95,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.96,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.97,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.98,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 0.99,
+        "rescues": 8,
+        "wrong": 0
+      },
+      {
+        "threshold": 1,
+        "rescues": 0,
+        "wrong": 0
+      }
+    ]
+  }
+}
