@@ -1,11 +1,16 @@
 # Status
+
 ## Done
-- Preserved the author brief locally and recorded working rules.
+M0. Local brief archived. Live rules and name checked. Public repository created with Pages set to Actions. Initial preview builds on Windows.
+
 ## In progress
-- M0. Check time, live rules, toolchain, name, and publication path.
+M1. Audit the UCI archive and resolve inconsistent recording labels.
+
 ## Next
-- Create a fresh repository and reproducible static build. Audit data before modeling.
+Commit participant splits, then calibrate and freeze the unaided simulator before any assistance trials.
+
 ## Blockers
-- None identified yet.
+None.
+
 ## Questions for the human
-- Confirm eligibility, contributions, and final publication details before submission.
+Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.

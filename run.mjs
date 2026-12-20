@@ -1,0 +1,52 @@
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+mkdirSync('work',{recursive:true});
+if (!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync('work/browsers')) process.env.PLAYWRIGHT_BROWSERS_PATH=resolve('work/browsers');
+const win=process.platform==='win32';
+const py=process.env.PYTHON || (win?'python':'python3');
+const vpy=resolve('work/venv',win?'Scripts/python.exe':'bin/python');
+const call=(exe,...args)=>{
+  const r=spawnSync(exe,args,{stdio:'inherit',env:process.env});
+  if(r.error) throw r.error;
+  if(r.status!==0) process.exit(r.status??1);
+};
+const node=(...args)=>call(process.execPath,...args);
+const script=(name,...args)=>node(`scripts/${name}`,...args);
+const tasks={
+ setup(){
+   if(!existsSync('node_modules/esbuild')){
+     if(process.env.npm_execpath)node(process.env.npm_execpath,'ci');
+     else if(existsSync('work/package/bin/npm-cli.js'))node('work/package/bin/npm-cli.js','ci');
+     else call(win?'cmd.exe':'npm',...(win?['/c','npm','ci']:['ci']));
+   }
+   node('node_modules/playwright/cli.js','install','chromium');
+   if(!existsSync(vpy))call(py,'-m','venv','work/venv');
+   call(vpy,'-m','pip','install','-r','ml/requirements.txt');
+ },
+ data:()=>call(vpy,'ml/preprocess.py'),
+ train:()=>script('train.ts',vpy),
+ eval:()=>script('evaluate.ts',...process.argv.slice(3)),
+ 'eval-quick':()=>script('quick.ts'),
+ lint:()=>node('node_modules/@biomejs/biome/bin/biome','lint','apps','packages','scripts','tests','run.mjs'),
+ typecheck:()=>node('node_modules/typescript/bin/tsc'),
+ test:()=>node('--test','tests/*.test.ts'),
+ build:()=>script('build.mjs'),
+ e2e:()=>script('browser.ts'),
+ start:()=>script('server.mjs'),
+ measure:()=>script('measure.ts'),
+ images:()=>script('media.ts','images'),
+ video:()=>script('media.ts','video'),
+ pilot:()=>node('submission/pilot/aggregate.mjs'),
+ docs:()=>script('publish.ts'),
+ 'submission-check':()=>script('check.ts'),
+ audit:()=>script('lighthouse.mjs'),
+ review:()=>script('review.ts'),
+ verify(){for (const key of ['typecheck','build'])run(key)}
+};
+function run(name){
+ if (!Object.hasOwn(tasks,name))throw new Error(`Choose a command: ${Object.keys(tasks).join(', ')}`);
+ console.log(`\n→ ${name}`); tasks[name]();
+}
+run(process.argv[2]||'verify');
