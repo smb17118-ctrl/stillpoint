@@ -6,3 +6,6 @@
 - The unmodified author brief is local at docs/MASTER_BRIEF.md. It contains private planning material and publication permissions. It is excluded from Git and distribution. Public implementation requirements and scientific commitments belong here and in the protocol.
 - The requested specific coding model alias is unverified in this session. Attribute implementation to OpenAI Codex, identify Claude as reported by the author, and leave personal claims for confirmation.
 - Windows host, Node and TypeScript. Use one cross-platform Node runner and npm scripts. Esbuild and the DOM keep the shipped app small and avoid any runtime dependency. Use Python only for data and learning. Media uses browser rendering and FFmpeg.
+
+## Data
+The repeated control task is removed everywhere. Grouping the controls solely by this copied field would put nearly half the control set together despite distinct spiral rows. Use controls only for training variation and a separate exploratory stratum. Distinct PD files that share a task never enter either holdout. Use the spiral-only PD stratum for the main simulation. Zero-pressure unique test ID 2 records can inform training as hover candidates. Do not call a band-limited residual pure pathological tremor.

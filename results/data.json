@@ -1,0 +1,137 @@
+{
+  "archive": "https://archive.ics.uci.edu/static/public/395/parkinson+disease+spiral+drawings+using+digitized+graphics+tablet.zip",
+  "sha256": "4181243d64c29382a0035a9bca3ebcf446079b65c70a0b343fe7975372dc92e6",
+  "files": 77,
+  "task0Files": 76,
+  "rows": 524743,
+  "gapsOver50ms": 101,
+  "nonPositiveIntervals": 2,
+  "breaks": 107,
+  "task1Files": 72,
+  "task2Files": 54,
+  "excludedSharedTasks": 11,
+  "excludedAmbiguousTask2": 36,
+  "acrossFileRepeatRows": 11888,
+  "sharedTasks": [
+    [
+      [
+        "C_0009",
+        2
+      ],
+      [
+        "C_0010",
+        2
+      ],
+      [
+        "C_0011",
+        2
+      ],
+      [
+        "C_0012",
+        2
+      ],
+      [
+        "C_0013",
+        2
+      ],
+      [
+        "C_0014",
+        2
+      ],
+      [
+        "C_0015",
+        2
+      ]
+    ],
+    [
+      [
+        "P_09100003",
+        2
+      ],
+      [
+        "P_09100005",
+        2
+      ]
+    ],
+    [
+      [
+        "H_P000-0024",
+        1
+      ],
+      [
+        "H_P000-0025",
+        1
+      ]
+    ]
+  ],
+  "excludedFiles": {
+    "H_P000-0034": "No eligible continuous spiral after exclusions",
+    "H_p000-0017": "No eligible continuous spiral after exclusions"
+  },
+  "retained": 75,
+  "split": {
+    "train": {
+      "PD": 36,
+      "control": 9
+    },
+    "validation": {
+      "PD": 9,
+      "control": 2
+    },
+    "test": {
+      "PD": 15,
+      "control": 4
+    }
+  },
+  "intervalMsQuantiles": {
+    "min": -5633.0,
+    "q05": 7.0,
+    "median": 7.0,
+    "q95": 9.0,
+    "max": 6215.0
+  },
+  "intervalModes": [
+    [
+      7,
+      229011
+    ],
+    [
+      9,
+      185631
+    ],
+    [
+      8,
+      9041
+    ],
+    [
+      10,
+      1308
+    ],
+    [
+      18,
+      4
+    ],
+    [
+      45,
+      3
+    ]
+  ],
+  "xyMin": [
+    16,
+    -3
+  ],
+  "xyMax": [
+    774,
+    445
+  ],
+  "rateHz": 60,
+  "bandHz": [
+    3,
+    12
+  ],
+  "trimSamples": 24,
+  "assumedMmPerUnit": 0.204,
+  "spectrumSpacingHz": 0.25,
+  "hoverFiles": 9,
+  "seconds": 3065.45
+}
