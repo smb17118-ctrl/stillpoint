@@ -1,0 +1,45 @@
+{
+  "prereg": "d57fb5d5df43f33a3632337a0c73f7cfdf990562",
+  "rate": 60,
+  "amplitudes": {
+    "Off": 0,
+    "Mild": 0.35,
+    "Moderate": 0.85,
+    "Severe": 1.65
+  },
+  "gain": 16,
+  "conditions": [
+    [
+      144,
+      48
+    ],
+    [
+      240,
+      32
+    ],
+    [
+      384,
+      24
+    ],
+    [
+      576,
+      18
+    ]
+  ],
+  "targetCount": 9,
+  "profile": {
+    "stiffness": 68,
+    "damping": 22.5,
+    "feedback": 5,
+    "prediction": 0.76,
+    "noise": 0.19,
+    "aim": 0.155,
+    "acquire": 3,
+    "reaction": 6,
+    "press": 3,
+    "slip": 1.28,
+    "deadline": 150,
+    "rest": 26
+  },
+  "defaultSetting": "One Euro"
+}

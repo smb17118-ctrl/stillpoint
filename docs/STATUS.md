@@ -1,13 +1,13 @@
 # Status
 
 ## Done
-M0. Local brief archived. Live rules and name checked. Public repository created with Pages set to Actions. Initial preview builds on Windows.
+M0 online. M1 complete. Data audit and fixed split, controller freeze 2cf31c4, protocol d57fb5d already public. Validation selected One Euro at the lag cap. No test outcomes computed.
 
 ## In progress
-M1. Audit the UCI archive and resolve inconsistent recording labels.
+M2. Interactive held-out replay in the browser with the classical selection and a draft submission.
 
 ## Next
-Commit participant splits, then calibrate and freeze the unaided simulator before any assistance trials.
+Smoke test and deploy the first stage. Request human feedback. Then train and lock both models.
 
 ## Blockers
 None.
