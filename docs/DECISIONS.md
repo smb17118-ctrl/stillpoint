@@ -9,3 +9,6 @@
 
 ## Data
 The repeated control task is removed everywhere. Grouping the controls solely by this copied field would put nearly half the control set together despite distinct spiral rows. Use controls only for training variation and a separate exploratory stratum. Distinct PD files that share a task never enter either holdout. Use the spiral-only PD stratum for the main simulation. Zero-pressure unique test ID 2 records can inform training as hover candidates. Do not call a band-limited residual pure pathological tremor.
+
+## Pointing model
+The feedback controller predicts part of its own movement over the visual delay and cannot anticipate the replay. Independent reaches start at each previous target centre on a nine-target ring. This keeps starting conditions identical across methods. We use the true chord rather than the diameter. It is an ISO-style simulation, never a standards certification. We report failures to acquire separately and count them as misses. The effective endpoint is the actual virtual press or release before any rescue. A rescued selection cannot artificially tighten endpoint dispersion.
