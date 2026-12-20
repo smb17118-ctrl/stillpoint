@@ -26,7 +26,10 @@ const tasks = {
     if (!existsSync(vpy)) call(py, "-m", "venv", "work/venv");
     call(vpy, "-m", "pip", "install", "-r", "ml/requirements.txt");
   },
-  data: () => call(vpy, "ml/preprocess.py"),
+  data: () => {
+    call(vpy, "ml/preprocess.py");
+    script("prepare.ts");
+  },
   train: () => script("train.ts", vpy),
   eval: () => script("evaluate.ts", ...process.argv.slice(3)),
   "eval-quick": () => script("quick.ts"),
@@ -46,7 +49,7 @@ const tasks = {
   audit: () => script("lighthouse.mjs"),
   review: () => script("review.ts"),
   verify() {
-    for (const key of ["lint", "typecheck", "test","build"]) run(key);
+    for (const key of ["lint", "typecheck", "test", "build"]) run(key);
   },
 };
 function run(name) {

@@ -16,3 +16,9 @@ The feedback controller predicts part of its own movement over the visual delay 
 ## Before test unlock
 - The registered threshold procedure covers both task geometries and does not restrict its severity. The initial Moderate-only diagnostic yielded too few opportunities. Pool equal validation blocks across Off, Mild, Moderate and Severe under the locked procedure, with exactly the same paired seed schedule. Retain the original confidence and count requirements. Break acceptance-count ties in favor of the higher threshold.
 - A synthetic discontinuity test revealed ringing on a large position jump. Reset the learned filter for any displacement over 84 px in one model tick. Compare all learned candidates with this safeguard applied. Additional training configurations mix in diverse clean paths. The simulator remains untouched.
+
+## Method lock
+The provisional exact floating-point comparator would have ranked two mathematically equal miss counts differently. Use an absolute tolerance of 1e-12 for ties, many orders below a single trial. A validation-only dry run used the same analysis functions and substituted validation files, without reading the test cohort. The final two candidates have an explicit displacement skip of one or two frames, supervised on the corresponding earlier residual and fully causal. The ten candidates exhaust the registered architecture budget.
+
+## Extension permissions
+The Chrome storage API requires the additional storage permission. Preserve the strict two-permission boundary by persisting settings in localStorage on the extension popup's own origin only. Page code and content scripts never use the host site's storage. The extension does not move the OS pointer. Use a conservative allowlist and explicit opt-in per tab.

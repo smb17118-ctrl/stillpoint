@@ -1,0 +1,122 @@
+{
+  "name": "Legato Pointer",
+  "slug": "stillpoint",
+  "user": "smb17118-ctrl",
+  "author": "Eunseong Lee",
+  "event": "AI for Humanity",
+  "track": "AI for Accessibility",
+  "repo": "https://github.com/smb17118-ctrl/stillpoint",
+  "url": "https://smb17118-ctrl.github.io/stillpoint/",
+  "first": "0b40f0bb503cb953551be261d3359ed422ae3162",
+  "prereg": "d57fb5d5df43f33a3632337a0c73f7cfdf990562",
+  "firstCommit": "2026-12-19T16:44:12-08:00",
+  "year": "2026",
+  "start": "December 19, 2026",
+  "month": "December 2026",
+  "deadline": {
+    "pst": "Dec 27, 2026, 12:00 AM",
+    "utc": "2026-12-27T08:00:00.000Z",
+    "kst": "Dec 27, 2026, 5:00 PM"
+  },
+  "accessed": "2026-12-20",
+  "tremor": {
+    "year": 2021,
+    "song": 0.32,
+    "louis": 1.33,
+    "older": 5.79,
+    "age": 65
+  },
+  "parkinson": {
+    "from": 2021,
+    "to": 2050,
+    "projection": 25.2,
+    "increase": 112,
+    "approx": 11.9,
+    "lo": 21.7,
+    "hi": 30.1
+  },
+  "accessibility": {
+    "target": 24,
+    "wcag": "2.2",
+    "sc": "2.5.8",
+    "webAIM": 95.9,
+    "pages": 1000000,
+    "year": 2026
+  },
+  "data": {
+    "uci": 395,
+    "doi": "10.24432/C5Q01S",
+    "license": "CC BY 4.0",
+    "pd": 62,
+    "controls": 15
+  },
+  "standard": "ISO 9241-411",
+  "effectiveFactor": 4.133,
+  "literature": [
+    3.7,
+    4.9
+  ],
+  "confidence": 95,
+  "budgets": {
+    "lag": 40,
+    "falseRate": 1,
+    "noHarm": 97,
+    "weights": 300000,
+    "js": 300000,
+    "latency": 1,
+    "accessibility": 100,
+    "performance": 90
+  },
+  "ui": {
+    "guide": [
+      1,
+      2,
+      3
+    ],
+    "seconds": 10,
+    "test": 60,
+    "block": 30,
+    "calibration": 18,
+    "low": 0,
+    "high": 100,
+    "checkbox": 16,
+    "band": [
+      3,
+      12
+    ],
+    "maxHz": 15,
+    "hz": 60,
+    "buttons": 48
+  },
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "seconds": 135,
+    "thumbnail": [
+      1280,
+      720
+    ],
+    "gallery": [
+      1500,
+      1000
+    ],
+    "maxGif": 5000000
+  },
+  "eventWeight": {
+    "innovation": 25,
+    "technical": 25,
+    "functionality": 20,
+    "presentation": 10,
+    "duplicate": 20
+  },
+  "example": [
+    "Node 24",
+    "Python 3.14",
+    "Manifest V3",
+    "MV3",
+    "OpenAI",
+    "MIT",
+    "19 December 2026"
+  ]
+}

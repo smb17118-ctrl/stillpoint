@@ -13,3 +13,8 @@ Ran the controller with zero tremor and identity output only. A high spring gain
 The classical preview was opened at the public Pages URL in fresh Chromium contexts at both desktop sizes. Pause, manual takeover and direct selection worked without post-load requests. Asked the author to try it. Generated randomized controller episodes with clean motion and mixtures from training files. Fitted three causal filters and three intent scorers on CPU. Cross-language parity passed. The highest-capacity filter exposed a problem on a discontinuous synthetic pointer jump. I will add diverse clean velocities and reset at implausibly large per-frame displacements before final selection.
 
 Moderate alone furnished very few empty-space validation misses. Eight candidate rescues are below the predeclared support floor. Use every severity for threshold selection, keep the floor and explicitly carry the uncertainty. No test result has been computed.
+
+## Validation and lock
+A small dry run used only validation files to exercise the aggregation code. The earliest candidate amplified some real drawing residuals, even though it did well in the ring task. Added variation in voluntary curves, acceleration and stopping, and explored a one- and two-tick fixed lookback inside the causal correction. All ten stabilizer and three intent configurations are recorded in the selection output. No closed-loop aggregation was needed for the ring task.
+
+Two filters missed the same number of validation reaches. Participant averaging introduced a difference smaller than machine rounding at the scale of the outcome. Use the registered shorter-time tiebreak with a numerical equality tolerance. This decision was made while the test outcomes remained sealed.

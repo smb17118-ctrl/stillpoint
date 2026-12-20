@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-M0–M2 local. Early interactive app built and smoke tested on Windows with a validation-selected classical filter. Real replay held out by participant. Protocol d57fb5d was pushed before scoring. Pilot data absent.
+M0–M2 public. Checkpoint A live smoke passed. Locked validation selection, exported weights and parity, tested safety and prepared the study runner. No test outcomes read at this commit.
 
 ## In progress
-Publishing checkpoint A. M3 will train on training IDs only and select on validation.
+M3. Start the registered test invocation. Inspect results/test_runs.json before any evaluation if resuming.
 
 ## Next
-Start model training, verify numerical parity, then run one pre-registered test pass after locking selection.
+Publish the full results including failures, then author media, verify, add the extension and personal tools, and complete the reviews.
 
 ## Blockers
-None.
+None. The Chrome storage API conflicts with the two-permission cap. Use extension-origin local settings.
 
 ## Questions for the human
-Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.
+Confirm eligibility, share pointing feedback, review attribution and personally upload the video and Devpost entry.

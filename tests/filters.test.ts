@@ -56,5 +56,8 @@ test("clock interpolation at common times across 60, 120 and 144 Hz", () => {
     }
     return points;
   });
-  for (const path of paths) path.forEach((p, i) => {assert.ok(norm(p, paths[0][i]) < 0.0001)});
+  for (const path of paths)
+    path.forEach((p, i) => {
+      assert.ok(norm(p, paths[0][i]) < 0.0001);
+    });
 });

@@ -1,10 +1,9 @@
 import { RATE } from "../packages/core/math.ts";
 import { amplitudes, gain } from "../packages/core/motion.ts";
 import { conditions, profile, targetCount } from "../packages/core/simulator.ts";
-import { classicalGrid } from "./grid.ts";
+import grid from "../results/classical.json" with { type: "json" };
 import { cohort, prereg, save } from "./io.ts";
 
-const grid = classicalGrid();
 // First eligible by committed ID and chunk order, not by any observed outcome.
 const source = cohort("test").find((x) => x.traces.some((c) => c.task === 0 && c.n >= RATE * 8))!;
 const c = source.traces.find((t) => t.task === 0 && t.n >= RATE * 8)!;
@@ -22,6 +21,6 @@ save("results/protocol.json", {
   conditions,
   targetCount,
   profile,
-  defaultSetting: grid.winner.method,
+  classicalWinner: grid.winner.method,
 });
 console.log("Public replay", source.id, n);

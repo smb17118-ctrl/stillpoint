@@ -3,7 +3,7 @@ import test from "node:test";
 import { chord, difficulty, effective } from "../packages/core/metrics.ts";
 import { ring, trial } from "../packages/core/simulator.ts";
 
-test("MacKenzie et al., Design of 2D Fitts' Law Experiments, Table 2, nine targets", () => {
+test("Roig-Maimó et al., Design of 2D Fitts' Law Experiments, Table 2, nine targets", () => {
   const a = chord(300, 9);
   assert.equal(a.toFixed(1), "295.4");
   assert.equal(difficulty(a, 50).toFixed(4), "2.7884");

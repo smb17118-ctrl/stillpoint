@@ -12,7 +12,7 @@ export type Candidate = ReturnType<typeof candidate>;
 export function best<T extends Candidate>(options: T[]) {
   const eligible = options.filter((t) => t.eligible);
   const sorted = eligible.length
-    ? eligible.sort((a, b) => a.miss - b.miss || a.mt - b.mt)
+    ? eligible.sort((a, b) => (Math.abs(a.miss - b.miss) < 1e-12 ? a.mt - b.mt : a.miss - b.miss))
     : [...options].sort((a, b) => a.lag - b.lag);
   return sorted[0];
 }
