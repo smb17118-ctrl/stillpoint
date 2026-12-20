@@ -36,17 +36,21 @@ const tasks = {
   lint: () =>
     node("node_modules/@biomejs/biome/bin/biome", "lint", "apps", "packages", "scripts", "tests", "run.mjs"),
   typecheck: () => node("node_modules/typescript/bin/tsc"),
-  test: () => node("--test", "tests/*.test.ts"),
+  test: () => node("--test", "tests/*.test.ts", "tests/*.test.mjs"),
   build: () => script("build.mjs"),
   e2e: () => {
     script("browser.ts");
+    script("tools-test.ts");
     script("extension-test.ts");
   },
   start: () => script("server.mjs"),
   measure: () => script("measure.ts"),
   images: () => script("media.ts", "images"),
   video: () => script("media.ts", "video"),
-  pilot: () => node("submission/pilot/aggregate.mjs"),
+  pilot: () => {
+    node("submission/pilot/aggregate.mjs");
+    script("publish.ts");
+  },
   docs: () => script("publish.ts"),
   "submission-check": () => script("check.ts"),
   audit: () => script("lighthouse.mjs"),

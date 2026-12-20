@@ -32,7 +32,7 @@ export function tween(a: Point, b: Point, t: number) {
     u = s * s * s * (10 + s * (-15 + 6 * s));
   return pt(a.x + (b.x - a.x) * u, a.y + (b.y - a.y) * u);
 }
-export function stage() {
+export function stage(initialStrength = 1) {
   const field = el("field"),
     form = el("form"),
     drawing = el<HTMLCanvasElement>("drawing"),
@@ -46,7 +46,7 @@ export function stage() {
   let on = false,
     level: Level = "Moderate",
     trails = "Both",
-    strength = 1;
+    strength = initialStrength;
   let tick = 0,
     last = 0,
     remaining = 0,
@@ -325,7 +325,7 @@ export function stage() {
     on = false;
     level = "Moderate";
     trails = "Both";
-    strength = 1;
+    strength = initialStrength;
     fresh();
     render();
     plot(raw, steady);
@@ -338,7 +338,7 @@ export function stage() {
       level = "Moderate";
       trails = "Both";
       on = false;
-      strength = 1;
+      strength = initialStrength;
       fresh();
     }
     labels();
@@ -383,7 +383,8 @@ export function stage() {
     apply(v: number) {
       manual();
       strength = v;
-      on = true;
+      initialStrength = v;
+      on = v > 0;
       fresh();
       render();
     },

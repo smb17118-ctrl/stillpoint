@@ -27,3 +27,8 @@ The Chrome storage API requires the additional storage permission. Preserve the 
 The main product uses the validation-selected learned filter. Standardize displays to one decimal place for percentage points, with absolute counts nearby. Show uncertainty across participant files. Attribute the large starting error partly to the chosen gain, small targets and requiring press and release to succeed. Limit the no-harm statement to the ratio in this controller. Distinguish signal attenuation on drawings from the pointing result. Never suggest that the study participants clicked.
 
 P1 features appear in the requested P0 storyboard. Implement them after the locked results and before final gallery and video capture to avoid duplicating the recording process. Keep an independently runnable web demo throughout.
+
+## Individual practice
+Use a nine-target ring with a larger accessible target and fixed default assistance. Both blocks get the same replay, or no added motion. The real user determines pace and movement. A miss leaves the target in place. Report successful selections per second and hit fraction, with no health interpretation. Do not label these counts ISO throughput or pool them with benchmark results. Repeat suppression is counted separately. Scores require a pointing device. Keyboard users can control the session and use the main form without motion.
+
+A single-file copy with CSP hashes works without a server. Keep the optional install path separate from the primary site so visitors do not register a service worker or start a cache download by default.

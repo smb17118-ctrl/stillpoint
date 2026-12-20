@@ -77,6 +77,14 @@
     "test": 60,
     "block": 30,
     "calibration": 18,
+    "countdown": 3,
+    "ring": 9,
+    "practiceTrials": 36,
+    "pilotMinutes": 10,
+    "pilotRange": [
+      3,
+      5
+    ],
     "low": 0,
     "high": 100,
     "checkbox": 16,

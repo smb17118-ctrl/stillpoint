@@ -1,0 +1,26 @@
+{
+  "purpose": "Public browser code check. Demonstration only, separate from the registered evaluation.",
+  "id": "H_P000-0011",
+  "expected": {
+    "raw": [
+      36,
+      31,
+      0,
+      0,
+      2.296048,
+      1.075463,
+      1.138889,
+      0.601627
+    ],
+    "full": [
+      36,
+      2,
+      1,
+      0,
+      4.65347,
+      0.949074,
+      0.194444,
+      0.957676
+    ]
+  }
+}

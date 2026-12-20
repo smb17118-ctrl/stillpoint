@@ -1,0 +1,24 @@
+{
+  "purpose": "Automated interface example only. No human input or pilot data.",
+  "example": {
+    "version": 1,
+    "replay": "Moderate",
+    "secondsPerBlock": 30,
+    "blocks": [
+      {
+        "assistance": "Off",
+        "attempts": 20,
+        "hits": 16,
+        "rescues": 0,
+        "suppressed": 0
+      },
+      {
+        "assistance": "On",
+        "attempts": 20,
+        "hits": 20,
+        "rescues": 0,
+        "suppressed": 0
+      }
+    ]
+  }
+}

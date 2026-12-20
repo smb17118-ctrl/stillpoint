@@ -6,7 +6,8 @@ import { decide, type Policy, predictor } from "../../packages/core/safety.ts";
 import selected from "../../results/selection.json" with { type: "json" };
 
 const scored = predictor(weights.intent);
-export const cfg: Policy = { ...selected.cfg };
+export const defaults: Readonly<Policy> = Object.freeze({ ...selected.cfg });
+export const cfg: Policy = { ...defaults };
 export const engine = (strength: number) =>
   selected.winner === "Learned"
     ? learned(weights.motion, strength)
@@ -19,7 +20,14 @@ export function intent(path: Point[], targets: Target[]) {
   const p = scored(path.slice(-60), targets);
   return p.probability >= 0.5 ? p.target : undefined;
 }
-export function resolve(press: Point, release: Point, targets: Target[], path: Point[], on: boolean) {
+export function resolve(
+  press: Point,
+  release: Point,
+  targets: Target[],
+  path: Point[],
+  on: boolean,
+  settings: Policy = cfg,
+) {
   const p = on ? scored(path, targets) : { none: 1, probability: 0 };
-  return decide(press, release, targets, p, cfg, on, on);
+  return decide(press, release, targets, p, settings, on, on);
 }

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import conf from "../results/protocol.json" with { type: "json" };
 import run from "../results/test_runs.json" with { type: "json" };
 import {
@@ -58,7 +58,10 @@ const gif = finalMode
 const block = conf.conditions,
   segments = conf.profile;
 const speed = `${ms} ms per tick in Chromium on a ${runtime.host}, median of batch means for both networks and up to ${sel.train.capacity} candidates. This excludes rendering. The filter's median lag on clean sweeps is ${lag} ms.`;
-const pilot = existsSync("work/pilot.md") ? readFileSync("work/pilot.md", "utf8").trim() : "";
+export const pilot =
+  readdirSync("submission/pilot/data").some((f) => f.endsWith(".json")) && existsSync("work/pilot.md")
+    ? readFileSync("work/pilot.md", "utf8").trim()
+    : "";
 const readme = `# ${name}
 
 On-device AI designed to steady a shaking cursor while keeping the click in your hands.

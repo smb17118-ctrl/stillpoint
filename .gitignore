@@ -14,3 +14,4 @@ submission/video/voiceover.wav
 .DS_Store
 playwright-report/
 test-results/
+results/pilot.json

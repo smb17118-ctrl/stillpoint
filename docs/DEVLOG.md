@@ -24,3 +24,8 @@ With selection pushed as dcffecd, ran the locked study once. The learned stabili
 
 ## December 19 · Opt-in assistance on a real page
 The first Linux build hit a browser dependency mismatch after the default CI image changed. Pinning the runner to Ubuntu 24.04 restored the deployment. The published site passed both desktop smoke sizes. Exercised the actual extension toolbar and popup from an isolated Chromium profile. A blank-space near miss reached Details on a fixture, while a direct adjacent Submit click kept its target. The helper also highlighted a disclosure on our public Pages deployment. Neither demonstration measures user benefit. Added a settings aid with separate, explicit persistence and deletion.
+
+## December 19 · Timed personal comparison and distribution
+Two timed blocks now run in random order. Exports contain counts and order only. The pilot script rejects extra fields and incomplete pairs. There are no participant exports or pilot findings. A separate browser automation example uses the same programmatic targeting instructions in both blocks. It is labeled as an illustration and never read by the pilot script.
+
+A downloadable standalone HTML file passed the demo and browser simulation with the browser offline. The quick CI regression uses a validation excerpt. For the shipped interactive check we use only the already public stage excerpt to keep the demo test-only. Its verification counts are saved separately as an illustrative code check. No cohort re-analysis or model changes were made. The optional controller sensitivity sweep was already included in the registered run.
