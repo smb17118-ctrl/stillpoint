@@ -50,6 +50,14 @@
     ]
   },
   "sha256": {
+    "results/context.json": "beff4c4d324a6b212f90f61a88ddf280b55858f9fcaea5a23c4aa4aeb2b91d60",
+    "results/protocol.json": "f8089e407161eaf17266b4354d92ceb04a974afad74f7b7c192e652065703f2c",
+    "results/site.json": "35b71cdef24536e855c78eadceb95a3b89f83fe43a0283a47476136195587781",
+    "apps/web/director/captures/extension.png": "2874c9a67a09dbf07b50ba27a90bd4dc726a3c7faaf1014858e1159619f645ec",
+    "apps/web/director/captures/popup.png": "d697e6735ac8d84d64944e3ab9e5bd1340c6ba609d5218140d07cfa67e5eeb5b",
+    "apps/web/director/captures/calibration.png": "e1eb6c901b77af28e6fec4a9915c49632346e6a48b0d3807772150fa8bd4a0df",
+    "apps/web/director/captures/pointing.png": "8d97e45d5cb4ab0b6eedc10fbb8da5988dbef45e079cdb56600cc82ac5097a6f",
+    "apps/web/director/captures/test-card.png": "e22c326d6df097551b7c3a3d61a2a1008e31f2036d8c6ff0a33ccaf0d2bb7e2c",
     "results/replay.json": "cb46f52922bded136f5cd9fbb9ab83c3fbc6519ccb64d600d495b7daac1261cf",
     "results/selection.json": "fb2838d60480c8f6041c8d49caeb478ed864b8ecc607ec7c1869ddec76abb546",
     "results/study.json": "0ed9298984ee29a0be34676dcdfbbbcf5bc336d439cc09e7fc188adbcaa7db98",
@@ -60,13 +68,13 @@
     "submission/images/01-same-motion.png": "7e283333da0f10dd647d41fb195f5e7a0fe6b5e224ecadf303f0f73762209804",
     "submission/images/02-spectrum.png": "1e334f88739b83f6f48805c16fb89cc1a4141ca1971d605e5022899aaecc8c9c",
     "submission/images/03-evidence.png": "485df45ba09025dfee7ef8d472f7bd20b0a782038166bdba6098fa0f28f22a9f",
-    "submission/images/04-architecture.png": "30753dbcf583f8fa6d1861df93aedaf4b784ced69338c928c9fa5875ce624916",
-    "submission/images/05-extension.png": "d3f2e03035bdf52239e8a3419b507890865e53e75dc657162779eb534325c2d9",
-    "submission/images/06-self-test.png": "a7019c16c09f8caa258c74c6841a86127ba7362d08e713ad3180130932fe5ee8",
+    "submission/images/04-architecture.png": "e87a61a0f627f380f4e51a6a69a3aeb851b4c0efe11124d7d14452984fa50b34",
+    "submission/images/05-extension.png": "1b3980cf941bcab32321e4e5870c2e9e2e23ce00babf074d4f95d4f55ee1e689",
+    "submission/images/06-self-test.png": "3394e764ebe55f7797df53c7bffdbacac1287ba509d951211971471c540a0116",
     "submission/images/thumbnail.png": "8f8e98fb40e1d5fe1a5c5e45e4c7d9a496d9432715e2130b7465405dac73a476",
     "submission/images/video-thumbnail.png": "7cbda91fbf5dfa963cf3ef59cd608d6988a70b7d9fc994ac9426fc1c120d931a",
     "submission/images/thumbnail.gif": "ca9fc4a462c3e9e2ba8dc7c4cbe43ea52b9865ac6c088068e5a2b624f739681c",
-    "submission/video/legato-pointer.mp4": "29ce35871901b1a24a55f0813d7f10a0ffcb7c651764e7ba75c87060535fae67",
+    "submission/video/legato-pointer.mp4": "bc1d6cdb9708e304409feead72a5b06e2d5256b1e52c2b80a103000589a824ab",
     "submission/video/captions.srt": "d980bd030469942c11c700235f92e25a0c3922206a6b9fc867c4bf42a8b660f9"
   }
 }

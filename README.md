@@ -61,7 +61,7 @@ npm run train
 npm run eval
 ~~~
 
-The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md).
+The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md) and the [pre-submission review](docs/REVIEW.md).
 
 ## How it works
 

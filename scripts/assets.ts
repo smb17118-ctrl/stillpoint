@@ -39,6 +39,12 @@ const dimensions = Object.fromEntries(
   }),
 );
 const shared = [
+  "results/context.json",
+  "results/protocol.json",
+  "results/site.json",
+  ...["extension", "popup", "calibration", "pointing", "test-card"].map(
+    (asset) => "apps/web/director/captures/" + asset + ".png",
+  ),
   "results/replay.json",
   "results/selection.json",
   "results/study.json",

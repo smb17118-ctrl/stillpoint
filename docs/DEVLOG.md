@@ -56,3 +56,7 @@ Moved the amplified input and small-target condition next to the headline. Short
 
 Tightened the saved-settings reader. An unexpected field in a stored object could otherwise overwrite the web demo's confidence threshold when loaded. Only the four documented preference keys are accepted. Extended the test to reject additional keys, inherited values and invalid types. This change affects the settings UI only. The locked controller, networks and scoring procedure are unchanged.
 
+## December 19 · Final visual and evidence review
+Enabled the unpacked extension against the deployed project page and verified the near miss there. Captured that actual disclosure for the gallery and film, then moved a schematic cursor tip outside the example control. Regenerated the film, checked the complete stream with a strict decode and read frames every five seconds. The storyboard, lab results and current screenshot inputs are covered by the media digest.
+
+A second timed reading through the rendered story and live site met the self-review threshold. The sceptic's pass and both sets of reading notes are in [the review record](REVIEW.md). They are editorial observations only. There was no independent user study.

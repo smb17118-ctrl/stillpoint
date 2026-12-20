@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import review from "../results/review.json" with { type: "json" };
 import {fields} from "./submission.ts";
 import site from "../results/site.json" with {type:"json"};
 import conf from "../results/protocol.json" with { type: "json" };
@@ -119,7 +120,7 @@ npm run train
 npm run eval
 ~~~
 
-The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md).
+The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md) and the [pre-submission review](docs/REVIEW.md).
 
 ## How it works
 
@@ -251,3 +252,22 @@ ${s.sensitivity.map((v) => `| ${v.label} | ${rate(v.raw)} | ${rate(v.full)} | ${
 
 Source files are the independent units. All intervals use ${s.resamples.toLocaleString("en-US")} draws and seed ${s.bootstrapSeed}. See [the complete study](../results/study.json) for the remaining paired contrasts. [Protocol commit](${protocol}) · [Locked code](${repo}/commit/${run[0].revision}) · [Participant rows](../results/participants.json)`,
 );
+
+const rounds = review.rounds.map((round, i) => {
+  const { deployment, startUTC, endUTC, notes, scores, rationale, action } = round;
+  if (notes.length !== review.checkpoints.length || rationale.length !== review.criteria.length ||
+    scores.length !== rationale.length || scores.some(v => !Number.isInteger(v) || v < 1 || v > review.scale))
+    throw Error("Incomplete editorial review");
+  return `### Reading ${i + 1}
+
+[Public site revision ${deployment.slice(0,7)}](${repo}/commit/${deployment}) · ${review.dateUTC} · approximately ${startUTC}–${endUTC} UTC
+
+${notes.map((line, j) => `- **${review.checkpoints[j]}** — ${line}`).join("\n")}
+
+| Criterion | Self-score out of ${review.scale} | Reason |
+|---|---:|---|
+${review.criteria.map((name, j) => `| ${name} | ${scores[j]} | ${rationale[j]} |`).join("\n")}
+
+${action}`;
+});
+fill("REVIEW", "rubric", rounds.join("\n\n"));

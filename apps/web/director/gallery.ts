@@ -4,6 +4,7 @@ import { cursor } from "../draw.ts";
 import {
   accent,
   arrow,
+  attemptAt,
   badge,
   base,
   box,
@@ -74,9 +75,11 @@ export function chart(g: C, x: number, y: number, width: number, height: number,
 }
 export function compare(g: C, x: number, y: number, w: number, h: number, seconds: number, on: boolean) {
   card(g, x, y, w, h);
-  const done = seconds >= sample.attempts[0].i / 60;
-  const total = on ? Number(done) : sample.attempts.filter((a, i) => seconds >= a.i / 60 + i * 0.73).length;
-  const good = on && done;
+  const total = attemptAt(seconds, on).count;
+  const done = total > 0;
+  const outcomes = sample.attempts.slice(0, total).map((a) => a[on ? "assisted" : "raw"].selected);
+  const hits = outcomes.filter((target) => target === "confirm").length;
+  const good = hits > 0;
   const text = good
     ? "Direct hit"
     : !done
@@ -109,7 +112,7 @@ export function compare(g: C, x: number, y: number, w: number, h: number, second
   const start = top + (h - 205 - 220 * scale) / 2 - 100 * scale;
   refill(g, x + (w - 424 * scale) / 2, start, 424 * scale, seconds, on, true);
   g.restore();
-  const count = `${good ? 1 : 0} hit${good ? "" : "s"}   /   ${good ? 0 : total} off target`;
+  const count = `${hits} hit${hits === 1 ? "" : "s"}   /   ${total - hits} off target`;
   label(g, count, x + 35, y + h - 56, w > 710 ? 32 : 27, ink, 620, w - 70);
 }
 function hero(g: C) {
@@ -206,9 +209,9 @@ export function archetype(g: C, index: number, x: number, y: number, w: number, 
   const sub = [
     ["Estimate the shake", "from movement history."],
     ["Correct the path.", "Score targets or none."],
-    ["Respect direct hits.", "Block risky rescues."],
+    ["Respect direct hits.", "Check risky labels."],
   ][index];
-  badge(g, String(index + 1), x + 30, y + 28, 56, pale, accent, 28, 56);
+  badge(g, String(c.ui.guide[index]), x + 30, y + 28, 56, pale, accent, 28, 56);
   label(g, head, x + 31, y + 135, 36, ink, 700, w - 58, "left", -1);
   const bx = x + 48,
     by = y + 200,
@@ -228,9 +231,9 @@ export function archetype(g: C, index: number, x: number, y: number, w: number, 
     box(g, a - 10, b - 10, bw - 2, 77, 18, "#e5f2ff", "#1076c1", 3);
     box(g, a, b, bw - 22, 57, 12, accent);
     label(g, "Details", a + (bw - 22) / 2, b + 26, 26, "white", 650, 200, "center");
-    cursor(g, pt(a + bw * 0.75, b + 46), navy, 1.3);
+    cursor(g, pt(a + bw * 0.79, b + 62), navy, 1.3);
     check(g, a + 15, b + 113, 12);
-    label(g, "Safe near miss", a + 43, b + 113, 24, muted, 550, bw - 47);
+    label(g, "Eligible near miss", a + 43, b + 113, 24, muted, 550, bw - 47);
   }
   for (const [i, text] of sub.entries()) label(g, text, x + 31, y + h - 114 + i * 43, 30, muted, 500, w - 60);
 }
@@ -264,7 +267,7 @@ export function realPage(g: C, x: number, y: number, w: number, h: number) {
   dot(g, 55, 32, 7, "#8da7c5");
   dot(g, 80, 32, 7, "#b6c8de");
   label(g, c.url, 118, 31, 23, ink, 550, 760);
-  image(g, "extension", 14, 81, 912, height - 96, [0.052, 0.303, 0.896, 0.697]);
+  image(g, "extension", 14, 81, 912, height - 96, [0.058, 0.251, 0.407, 0.341]);
   card(g, 972, 0, 388, height, 26);
   image(g, "popup", 983, 12, 366, height - 24);
   g.restore();
@@ -273,7 +276,7 @@ function extension(g: C) {
   header(g, "One tab. One switch.", "Chrome extension");
   label(
     g,
-    "The halo highlights a disclosure on the live project page. The popup is shown alongside.",
+    "The halo highlights Details on the live project page. The popup is shown alongside.",
     76,
     247,
     30,
@@ -299,15 +302,14 @@ function testCard(g: C) {
   image(g, "pointing", 76, 302, 587, 490);
   image(g, "test-card", 690, 300, 738, 495);
   badge(g, "Automated example only  ·  No human test data", 76, 821, 750, sand, warm, 27, 56);
-  foot(g, "Compare misses and hits per second. Export anonymous counts only if you choose to.");
+  foot(g, "Compare misses and hits per second. Export counts and settings only if you choose to.");
 }
 export function gallery(g: C, i: number) {
   base(g);
   [hero, spectra, evidence, architecture, extension, testCard][i](g);
 }
 export function thumbnail(g: C, sec: number, wide = false) {
-  const w = wide ? 1280 : 1500,
-    h = wide ? 720 : 1000;
+  const [w, h] = wide ? c.media.thumbnail : c.media.gallery;
   g.save();
   g.scale(g.canvas.width / w, g.canvas.height / h);
   g.fillStyle = navy;
@@ -403,4 +405,4 @@ export function thumbnail(g: C, sec: number, wide = false) {
   );
   g.restore();
 }
-const scriptEnd = sample.attempts[0].i / 60;
+const scriptEnd = sample.attempts[0].i / c.ui.hz;

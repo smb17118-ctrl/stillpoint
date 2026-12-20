@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-P0 and P1 complete. The full local verify command passed. Mobile and desktop review, strict video decode, reference checks and a first rubric pass are complete.
+P0 and P1 are implemented. The public demo and its optional Chrome disclosure have been exercised on Pages. Both timed readings, claim review and final visual inspection are complete.
 
 ## In progress
-Tighten immediate task context and real-world use guidance. Recheck the slides and the published pages.
+Verify the reviewed submission, prepare checksummed release files and check the complete build from a fresh clone.
 
 ## Next
-Review the revised submission and document limitations. Verify in a clean full clone and CI. Publish and verify the release before handoff.
+Confirm CI, published files and desktop smoke tests, then hand off to the author.
 
 ## Blockers
-No user narration or pilot records. The coding model alias could not be independently confirmed.
+No required build blockers. No human pilot or narration was supplied. The coding model alias is unconfirmed.
 
 ## Questions for the human
 Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.

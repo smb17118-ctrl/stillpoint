@@ -312,12 +312,13 @@ export function frequency(g: C, x: number, y: number, w: number, h: number, frac
   const [a, b] = info.ui.band;
   box(g, px(a), y0, px(b) - px(a), y1 - y0, 0, "#e9f2ff");
   label(g, `${a}–${b} Hz analysis band`, px((a + b) / 2), 95, 25, accent, 650, 500, "center");
-  for (let j = 0; j <= 4; j++) {
-    const v = y0 + ((y1 - y0) * j) / 4;
+  for (const [j, tick] of info.ui.powerTicks.entries()) {
+    const v = y0 + ((y1 - y0) * j) / (info.ui.powerTicks.length - 1);
     rule(g, x0, v, x1, v, "#d4e0ee", 1.75);
-    label(g, String(-10 * j), x0 - 16, v, 24, muted, 500, 60, "right");
+    label(g, String(tick), x0 - 16, v, 24, muted, 500, 60, "right");
   }
-  for (let j = 0; j <= info.ui.maxHz; j += 3) label(g, `${j}`, px(j), y1 + 32, 24, muted, 500, 62, "center");
+  for (let j = 0; j <= info.ui.maxHz; j += info.ui.hzStep)
+    label(g, `${j}`, px(j), y1 + 32, 24, muted, 500, 62, "center");
   label(g, "Frequency · Hz", (x0 + x1) / 2, y1 + 59, 22, muted, 550, 500, "center");
   const py = (v: number) =>
     y1 - (y1 - y0) * Math.max(0, 1 + Math.log10(Math.max(0.0001, v / sample.peak)) / 4);

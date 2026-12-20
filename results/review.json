@@ -1,0 +1,69 @@
+{
+  "type": "Editorial self-review by the coding agent. Excluded from product evidence.",
+  "dateUTC": "2026-12-20",
+  "scale": 10,
+  "checkpoints": [
+    "30 seconds",
+    "2 minutes",
+    "5 minutes"
+  ],
+  "criteria": [
+    "Innovation & Creativity",
+    "Technical Implementation",
+    "Real-World Impact",
+    "Functionality & Execution",
+    "Presentation & Documentation"
+  ],
+  "rounds": [
+    {
+      "deployment": "5c393299f4cfdc56bb99abfba717194a60d64418",
+      "startUTC": "02:11:43",
+      "endUTC": "02:16:45",
+      "notes": [
+        "The thumbnail and the working form make the two paths obvious, but the large simulated effect needs an immediate explanation of Moderate.",
+        "The spectrum, guard, intent halo and timing make sense. The extension needs a concrete situation in which to try it. The duplicate rubric label distracts from the evidence.",
+        "The registration, predictions, limits and task are checkable. The weakest link is everyday relevance. The architecture sketch shows an arrow inside the very control it is supposed to have missed."
+      ],
+      "scores": [
+        9,
+        9,
+        7,
+        8,
+        8
+      ],
+      "rationale": [
+        "Recorded motion, a live comparison, a visible target prediction and a filter interface are a distinctive combination with the antecedents credited.",
+        "The source split, protocol history, matched simulation and parity tests make the claim inspectable within the assumptions of the controller.",
+        "The audience is clear, but a reader has to imagine a useful low-risk action and there is no user study.",
+        "The short demo and local exercise work, though the extension's benefit and scope are harder to see.",
+        "The film and guided narrative are readable, but the baseline context is easy to miss and one diagram conflicts with the rule."
+      ],
+      "action": "Explained the amplified task near the result, removed the rubric speculation from the guide, added and tested an expandable help panel, clarified the per-tab limit and corrected the diagram."
+    },
+    {
+      "deployment": "5a501847a87ac2d386de625bf0eefe82de804829",
+      "startUTC": "02:24:26",
+      "endUTC": "02:29:30",
+      "notes": [
+        "The opening shows a miss and a direct hit. The lead now explains small targets, amplified pen motion and simulated clicks. The laptop view includes the source credit.",
+        "The spectrum and ablations explain the role of the stabilizer. The help disclosure gives a low-risk extension example alongside the native-pointer limitation. The personal comparison has a separate purpose.",
+        "I can trace the protocol and distinguish the staged illustration from the study and possible harms. Installation takes extra steps. Comfort, safety and sustained use still need direct study."
+      ],
+      "scores": [
+        9,
+        9,
+        8,
+        9,
+        9
+      ],
+      "rationale": [
+        "The same motion can be inspected as a reach, a spectrum and a prediction, with an open way to compare a different filter.",
+        "The model comparison has fixed inputs and a public decision history, with a deliberately narrow simulation limiting generality.",
+        "An independently usable practice task, per-tab help and private comparison make the intended benefit concrete, while the absence of human evidence limits this score.",
+        "The stage fits and responds, the offline option is separate and the tab helper now has an end-to-end practice path, though installation is manual.",
+        "The first screen, recorded examples and limits now agree, with the final Devpost rendering still dependent on the platform."
+      ],
+      "action": "Stopped after this reading. The remaining questions require human input. Keep the prototype framing and avoid adding unsupported claims."
+    }
+  ]
+}

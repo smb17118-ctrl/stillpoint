@@ -16,6 +16,7 @@ import {
   prereg,
   range,
   raw,
+  runtime,
   s,
   sel,
 } from "../../../scripts/numbers.ts";
@@ -78,7 +79,16 @@ function episode(g: C, t: number, on: boolean) {
   else eyebrow(g, "Scripted replay", x, 105);
   label(g, "Aim for", x, 222, 66, ink, 650, 600, "left", -1.5);
   label(g, "Confirm refill.", x - 2, 314, 79, ink, 750, 646, "left", -2.6);
-  const progress = on ? ["Direct hit"] : ["Miss", "Miss", "Cancel"];
+  const progress = sample.attempts.map((a) => {
+    const outcome = a[on ? "assisted" : "raw"];
+    return outcome.selected === "empty"
+      ? "Miss"
+      : outcome.selected === "cancel"
+        ? "Cancel"
+        : outcome.rescued
+          ? "Rescued"
+          : "Direct hit";
+  });
   trailKey(g, x + 3, 434, on, 39);
   if (!finished) label(g, "Moving toward the button…", x, 552, 37, muted, 500, 620);
   for (const [j, word] of progress.entries()) {
@@ -220,7 +230,7 @@ function tech(g: C, t: number) {
     }
     label(
       g,
-      "Chromium · Intel Core i5 laptop · Median batch average, excluding drawing",
+      `Chromium · ${runtime.host.split(" ").at(-1)} · Median batch average, excluding drawing`,
       916,
       780,
       28,
@@ -368,7 +378,7 @@ function evidence(g: C, t: number) {
       1744,
     );
   } else if (t < 89) {
-    chapter(g, "Against the alternatives.", "Moderate ring simulation");
+    chapter(g, "How the filters compare.", "Moderate ring simulation");
     chart(g, 77, 235, 1766, 558, ease((t - 82) / 1.35));
     label(
       g,
