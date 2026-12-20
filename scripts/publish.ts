@@ -119,7 +119,7 @@ npm run train
 npm run eval
 ~~~
 
-The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets.
+The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md).
 
 ## How it works
 
@@ -128,7 +128,7 @@ A causal temporal network uses recent pointer increments to estimate a displacem
 ## Use and inspect
 
 - Try the [private timed comparison](${url}#measure) with or without replay. Its JSON export contains only the schema version, replay, timing, order and counts. A separate [optional pilot protocol](submission/pilot/README.md) explains consent and paired collection.
-- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on a chosen tab. It leaves the native pointer in place. Avoid sensitive actions. The web demo and the popup each have their own optional local calibration.
+- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on tabs you enable. It leaves the native pointer in place. [Try a near miss beside Details](${url}#try-extension) after installation. Avoid sensitive actions. The demo and the popup each have their own optional local calibration.
 - [Open an offline HTML file](${url}legato-pointer-offline.html) or [open the separate install page](${url}install/#offline) to cache the app. The main page never registers a worker. A host site can still observe its own clicks.
 - [Build and audit the film](docs/MEDIA.md). It uses a deliberately staged reach. The timed-test image has automated input. Neither is human evidence.
 
@@ -214,11 +214,11 @@ fill(
 
 ${headline}
 
-For the unaided simulation, ${calibration.summary.n} attempts gave R² ${f(calibration.fit.r2, 4)} and ${f(calibration.summary.tp, 3)} bit/s. This checks aggregate plausibility only. The input clock was ${conf.rate} Hz. Ring sizes (diameter × width in CSS px) were ${conf.conditions.map((x) => x.join(" × ")).join(", ")}. The controller used ${segments.feedback} ticks of visual delay, ${segments.acquire} consecutive ticks of verification, nominal ${segments.reaction} ticks of reaction delay and ${segments.press} ticks of pressing. This amplified, narrowband challenge is particularly favorable to a model trained on that same mixing process.
+In the separate unaided calibration with no added tremor, ${calibration.summary.n} attempts gave R² ${f(calibration.fit.r2, 4)} and ${f(calibration.summary.tp, 3)} bit/s. This checks aggregate plausibility only. The input clock was ${conf.rate} Hz. Ring sizes (diameter × width in CSS px) were ${conf.conditions.map((x) => x.join(" × ")).join(", ")}. The controller used ${segments.feedback} ticks of visual delay, ${segments.acquire} consecutive ticks of verification, nominal ${segments.reaction} ticks of reaction delay and ${segments.press} ticks of pressing. This amplified, narrowband challenge is particularly favorable to a model trained on that same mixing process.
 
 ${table}
 
-Each cell reports its participant mean and paired-source percentile interval where applicable. Filter lag is in milliseconds on clean sweeps. The learned-only minus classical advantage in misses, computed as classical minus learned, was ${p(s.comparison.mean)} points (${range(s.comparison)}). The alternate full system used ${s.classic} and missed ${rate(s.methods.alternateFull.miss)}.
+Each cell reports its participant mean and paired-source percentile interval where applicable. Filter lag is in milliseconds on clean sweeps. The paired reduction in misses for the learned filter alone, computed as classical minus learned, was ${p(s.comparison.mean)} points (${range(s.comparison)}). The alternate full system used ${s.classic} and missed ${rate(s.methods.alternateFull.miss)}.
 
 | Setting | Unassisted misses | Full misses | Difference in points |
 |---|---:|---:|---:|

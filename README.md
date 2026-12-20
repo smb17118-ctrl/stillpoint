@@ -61,7 +61,7 @@ npm run train
 npm run eval
 ~~~
 
-The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets.
+The final command writes an independent comparison to work/reproduction/. A fast check with npm run eval-quick replays a validation fixture and recomputes the reported statistics. See [how the protocol works](docs/EVALUATION.md). The training run requires the UCI archive. The shipped demo needs only the initial static assets. For the submission audit, see [media and verification](docs/MEDIA.md).
 
 ## How it works
 
@@ -70,11 +70,11 @@ A causal temporal network uses recent pointer increments to estimate a displacem
 ## Use and inspect
 
 - Try the [private timed comparison](https://smb17118-ctrl.github.io/stillpoint/#measure) with or without replay. Its JSON export contains only the schema version, replay, timing, order and counts. A separate [optional pilot protocol](submission/pilot/README.md) explains consent and paired collection.
-- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on a chosen tab. It leaves the native pointer in place. Avoid sensitive actions. The web demo and the popup each have their own optional local calibration.
+- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on tabs you enable. It leaves the native pointer in place. [Try a near miss beside Details](https://smb17118-ctrl.github.io/stillpoint/#try-extension) after installation. Avoid sensitive actions. The demo and the popup each have their own optional local calibration.
 - [Open an offline HTML file](https://smb17118-ctrl.github.io/stillpoint/legato-pointer-offline.html) or [open the separate install page](https://smb17118-ctrl.github.io/stillpoint/install/#offline) to cache the app. The main page never registers a worker. A host site can still observe its own clicks.
 - [Build and audit the film](docs/MEDIA.md). It uses a deliberately staged reach. The timed-test image has automated input. Neither is human evidence.
 
-The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored 100, accessibility 100 and the initial script was 78.7 kB gzipped. Browser tests report 0 subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
+The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored 100, accessibility 100 and the initial script was 78.8 kB gzipped. Browser tests report 0 subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
 
 ## Data, limits and authorship
 

@@ -30,7 +30,7 @@
 - [ ] **파일럿 1명당 10분, 총 35~60분**. [동의 문구와 절차](submission/pilot/README.md)를 먼저 읽으세요. 동의한 성인 3~5명과 **Self-test**를 사용합니다. **Off**, **Moderate** 각각 한 번씩 진행하고 매번 **Export JSON**을 누르세요. 이름 없이 `p1-off.json`, `p1-moderate.json` 형식으로 `submission/pilot/data/`에 두세요. PowerShell에서 프로젝트 폴더로 이동한 뒤 `node run.mjs pilot`을 실행하세요. 저장소의 작업본에서 [제출문](submission/devpost.md)과 README에만 결과 단락이 추가됩니다. 결과 요약을 검토하고 개인별 원본은 공개하지 마세요. 실제로 진행하지 않았으면 추가할 단락이 없습니다.
 - [ ] **커뮤니티 의견 요청 5분, 회신 대기 별도**. [영문 요청안](submission/pilot/feedback.md)을 읽고 해당 커뮤니티 규칙에 따라 직접 문의하세요. 동의받은 정확한 문구만 인용하세요. 심사 관련 홍보나 투표 요청은 하지 마세요.
 - [ ] **직접 내레이션 15~25분, 렌더링 별도**. 완성된 영상은 무음으로도 이해됩니다. 직접 녹음할 경우 [대본](submission/video/narration.md)을 시간에 맞게 읽고 `submission/video/voiceover.wav`로 저장하세요. 기존 MP4를 복사해 보관한 뒤 프로젝트 폴더에서 `node run.mjs video`를 실행하고 들어 보세요. 다른 PC는 [미디어 빌드 안내](docs/MEDIA.md)에 따라 먼저 준비해야 합니다. 음성 버전은 직접 검토한 뒤 업로드하세요. 외부 음악은 필요 없습니다.
-- [ ] **확장 프로그램 확인 3분**. [ZIP](submission/downloads/legato-pointer-extension.zip) 압축 풀기 → 데스크톱 Chrome 주소창 `chrome://extensions` → **Developer mode** → **Load unpacked** → `manifest.json`이 든 폴더 → 공개 시연의 **Evidence** → 확장 아이콘 → **Enable on this tab**. 펼침 항목 근처에서만 시험해 보세요. **Esc**로 중지합니다. 결제, 의료, 계정 등 중요한 페이지에서는 켜지 마세요.
+- [ ] **확장 프로그램 확인 3분**. [ZIP](submission/downloads/legato-pointer-extension.zip) 압축 풀기 → 데스크톱 Chrome 주소창 `chrome://extensions` → **Developer mode** → **Load unpacked** → `manifest.json`이 든 폴더 → 공개 시연의 **Extension → Try a near miss here** → 확장 아이콘 → **Enable on this tab**. 데모의 **Details** 왼쪽 가장자리 바로 밖에서 시험해 보세요. **Esc**로 중지합니다. 결제, 의료, 계정 등 중요한 페이지에서는 켜지 마세요.
 
 ## 6. YouTube 업로드 · 5~10분과 처리 시간
 

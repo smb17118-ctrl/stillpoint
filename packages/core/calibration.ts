@@ -5,7 +5,11 @@ import { spectrum } from "./signal.ts";
 export type Preference = Pick<Policy, "radius" | "repeatMs" | "slip"> & { strength: number };
 export type Sample = Point & { ms: number };
 export function validated(value: unknown): value is Preference {
-  if (!value || typeof value !== "object") return false;
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  // The preference store cannot supply a model threshold or arbitrary properties.
+  const allowed = ["radius", "repeatMs", "slip", "strength"];
+  if (Object.keys(value).length !== allowed.length || !allowed.every((k) => Object.hasOwn(value, k)))
+    return false;
   const obj = value as Preference;
   return [
     [obj.strength, 0, 100],

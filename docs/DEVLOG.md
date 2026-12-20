@@ -50,3 +50,9 @@ Added an independent rendered-figure lookup alongside exact text regeneration. L
 
 The first timed self-review surfaced two presentation weaknesses. The high unassisted rate needed context closer to the headline. The optional Chrome helper needed a concrete low-risk task and a sharper distinction from the cursor correction in the virtual form.
 
+
+## December 19 · Review fixes
+Moved the amplified input and small-target condition next to the headline. Shortened the story, distinguished motion delay from processing time, and brought the limitation about similar simulated training mixtures forward. Added an actual expandable help section to the extension guide on the site. A fresh unpacked-extension test now enables the real toolbar popup and opens this section by clicking outside its boundary. Retained the separate fixture for direct hits, unsafe actions and rapid repeats.
+
+Tightened the saved-settings reader. An unexpected field in a stored object could otherwise overwrite the web demo's confidence threshold when loaded. Only the four documented preference keys are accepted. Extended the test to reject additional keys, inherited values and invalid types. This change affects the settings UI only. The locked controller, networks and scoring procedure are unchanged.
+

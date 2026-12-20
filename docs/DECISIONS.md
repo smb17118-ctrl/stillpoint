@@ -38,3 +38,7 @@ Generate the same readable HTML for ordinary, installed and file-based use. Keep
 
 ## Film and evidence
 Show the engineered miss sequence as an explicitly scripted Severe replay, distinct from the Moderate estimate. It uses the real public trace with a fixed display rotation. Treat the consent-free automated pointing example solely as UI illustration. The film has embedded English captions and no synthetic speaker. A private author-provided audio file can be mixed locally. Include the exact AI assistance disclosure and both data citations in the package.
+
+## How to show the extension
+Use the project's own low-risk help disclosure. It lets a reader inspect the same real DOM event handling used in the test without trying an account, form or purchase. Direct clicks open it normally. The blank margin is never a hidden button. A near miss still has to qualify under the ordinary policy. Other tabs have separate activation state.
+

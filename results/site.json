@@ -1,18 +1,18 @@
 {
   "source": "Local gzip HTTP sub-path, default Lighthouse mobile simulation, no external service.",
-  "timestamp": "2026-12-20T02:08:19.758Z",
+  "timestamp": "2026-12-20T02:19:50.387Z",
   "version": "13.0.3",
   "browser": "Chrome/147.0.0.0",
   "performance": 100,
   "accessibility": 100,
-  "jsBytes": 127883,
-  "jsGzipBytes": 78685,
+  "jsBytes": 128025,
+  "jsGzipBytes": 78762,
   "measures": {
-    "first-contentful-paint": 1077.1831,
-    "largest-contentful-paint": 1480.8662,
-    "total-blocking-time": 11.5,
+    "first-contentful-paint": 1063.80015,
+    "largest-contentful-paint": 1443.1003,
+    "total-blocking-time": 0,
     "cumulative-layout-shift": 0.018572,
-    "speed-index": 1594.461730199383
+    "speed-index": 1505.8482987588
   },
   "axe": [
     {

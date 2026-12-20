@@ -59,6 +59,7 @@ const tasks = {
     script("browser.ts");
     script("tools-test.ts");
     script("extension-test.ts");
+    script("extension-test.ts", "--demo");
   },
   start: () => script("server.mjs"),
   measure: () => script("measure.ts"),

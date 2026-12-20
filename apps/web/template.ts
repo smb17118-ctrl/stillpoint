@@ -9,14 +9,19 @@ export function template(variant: "file" | "web" | "install") {
     installPage = variant === "install";
   const downloads = offline ? repo + "/releases/latest/download/" : installPage ? "../" : "./";
   const toolkit = `<section id="tools" class="section two">
-<div>${tag("Use it on real sites")}<h2>On one tab at a time.</h2>
+<div>${tag("Use it on real sites")}<h2>Choose where to use it.</h2>
 <p>Our optional Chrome extension highlights likely targets, guards slips and can rescue a near miss on a small set of controls. It leaves the native pointer in place.</p>
 <ol class="instructions"><li>Download the ZIP and extract it.</li>
 <li>In <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>. Choose <strong>Load unpacked</strong> and select the extracted folder.</li>
-<li>On a low-risk page, open the extension and choose <strong>Enable on this tab</strong>. Press Escape on the page to stop.</li></ol>
+<li>Open the extension on this page. Choose <strong>Enable on this tab</strong>. Press Escape on the page to stop.</li></ol>
 <div class="links"><a class="button" href="${downloads}legato-pointer-extension.zip" download>${icon("download", 17)}Extension ZIP</a>
 <a href="${repo}/tree/main/apps/extension">Install guide</a></div>
 <p class="hint">Avoid sensitive tasks. Labels can be misleading, and websites can react to a click or collect input independently.</p>
+<div class="trial" id="try-extension">
+<h3>Try a near miss here</h3>
+<p id="edgeHint">Move toward Details and click just outside its left edge. If the helper is confident, the panel may open. You can also click directly.</p>
+<details><summary aria-describedby="edgeHint">Details</summary>
+<p>The helper can assist a page’s expandable sections, some in-page links, tabs and simple buttons. It skips forms and checks for risky labels. A blue outline shows a suggestion. A stricter check decides whether to help a click.</p></details></div>
 </div>
 <div class="panel settings"><h3>Adjust the demo to your motion</h3>
 <p>Try it with replay off. Saved preferences stay in this browser. The extension has a separate setup in its popup.</p>

@@ -43,3 +43,9 @@ button:disabled{opacity:.7;cursor:default}
 #benchmark .links{margin:0}
 #benchmark .links button{margin-right:10px}
 @media(max-width:520px){#benchmark{padding:20px 16px}#benchmark .links button{margin:0}}
+
+#tools .trial{margin-top:24px;padding:21px 23px;border-left:3px solid #2968be;background:#edf4ff;border-radius:0 13px 13px 0;scroll-margin-top:28px}
+#tools .trial p{margin:9px 0 0;font-size:15px;color:#304e73}
+#tools .trial details{border:0;margin:16px 0 0}
+#tools .trial summary{min-height:48px;width:122px;gap:12px;padding:4px 13px;border:1px solid #91acce;border-radius:10px;font-size:16px;color:#0c488e;background:#fff}
+#tools .trial summary:hover{background:#f8fbff}

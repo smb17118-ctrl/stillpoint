@@ -32,7 +32,7 @@ The sweep probe compares output against clean two-axis low-frequency paths over 
 
 In simulation, on tremor recorded from 15 held-out participants, missed clicks fell from 73.1% to 1.3% at Moderate, a 71.8 percentage point reduction (95% paired bootstrap interval 68.2–75.4 points).
 
-For the unaided simulation, 2160 attempts gave R² 0.9962 and 4.307 bit/s. This checks aggregate plausibility only. The input clock was 60 Hz. Ring sizes (diameter × width in CSS px) were 144 × 48, 240 × 32, 384 × 24, 576 × 18. The controller used 5 ticks of visual delay, 3 consecutive ticks of verification, nominal 6 ticks of reaction delay and 3 ticks of pressing. This amplified, narrowband challenge is particularly favorable to a model trained on that same mixing process.
+In the separate unaided calibration with no added tremor, 2160 attempts gave R² 0.9962 and 4.307 bit/s. This checks aggregate plausibility only. The input clock was 60 Hz. Ring sizes (diameter × width in CSS px) were 144 × 48, 240 × 32, 384 × 24, 576 × 18. The controller used 5 ticks of visual delay, 3 consecutive ticks of verification, nominal 6 ticks of reaction delay and 3 ticks of pressing. This amplified, narrowband challenge is particularly favorable to a model trained on that same mixing process.
 
 | Method | Miss rate | Time, s | Throughput, bit/s | Lag, ms |
 |---|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ For the unaided simulation, 2160 attempts gave R² 0.9962 and 4.307 bit/s. This 
 | Stabilizer + rescue | 1.7% (1.2–2.3%) | 0.97 (0.96–0.97) | 4.59 (4.55–4.63) | 33 |
 | Full system | 1.3% (0.8–1.9%) | 0.97 (0.96–0.97) | 4.69 (4.63–4.76) | 33 |
 
-Each cell reports its participant mean and paired-source percentile interval where applicable. Filter lag is in milliseconds on clean sweeps. The learned-only minus classical advantage in misses, computed as classical minus learned, was 38.5 points (35.0–41.9). The alternate full system used One Euro and missed 25.1% (22.3–27.9%).
+Each cell reports its participant mean and paired-source percentile interval where applicable. Filter lag is in milliseconds on clean sweeps. The paired reduction in misses for the learned filter alone, computed as classical minus learned, was 38.5 points (35.0–41.9). The alternate full system used One Euro and missed 25.1% (22.3–27.9%).
 
 | Setting | Unassisted misses | Full misses | Difference in points |
 |---|---:|---:|---:|

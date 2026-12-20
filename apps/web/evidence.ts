@@ -1,5 +1,6 @@
 import type { Estimate } from "../../packages/core/stats.ts";
 import context from "../../results/context.json" with { type: "json" };
+import protocol from "../../results/protocol.json" with { type: "json" };
 import runtime from "../../results/runtime.json" with { type: "json" };
 import computed from "../../results/study.json" with { type: "json" };
 import type { report } from "../../scripts/study.ts";
@@ -51,9 +52,9 @@ export function evidence() {
  <article class="resultPanel">
  <div class="smallCap">Moderate replay · Ring task</div>
  <div class="headline">${percent(raw.mean)} <span>→</span> ${percent(assisted.mean)}</div>
- <p>Missed clicks without assistance and with the full system. The simulated controller used motion from <strong>${s.count} held-out participants</strong> with Parkinson’s disease.</p>
+ <p>Misses without and with assistance. A simulated hand used pen motion from <strong>${s.count} held-out participants</strong> with Parkinson’s disease.</p>
  <p><strong>${pp(d.mean)} percentage points fewer misses</strong><br>Paired ${context.confidence}% interval · ${range(d)} points.</p>
- <p>No participant used this software. These are simulated clicks with recorded motion added.</p>
+ <p>No participant used this software. The task amplified pen motion to ${(protocol.amplitudes.Moderate * protocol.gain).toFixed(1)} px RMS. On targets as small as ${protocol.conditions.at(-1)![1]} px, an ordinary click needed both press and release inside.</p>
  </article>
  <figure class="panel chart" id="chart"><figcaption><strong>Missed clicks</strong> · lower is better</figcaption>
  ${bars(ids)}
@@ -62,12 +63,12 @@ export function evidence() {
  </div>
  <div class="factsRow"><div><b>${(runtime.weightBytes / 1000).toFixed(1)} kB</b><span>Both networks, JSON weights</span></div><div><b>${runtime.p50Ms.toFixed(3)} ms</b><span>Model computation per tick</span></div><div><b>${s.signals[s.primary].lag} ms</b><span>Median added lag on clean sweeps</span></div></div>
  <p class="note">Inference is the median batch average on ${runtime.host} in Chromium, excluding rendering. Algorithmic lag measures how far the filtered path trails the input.</p>
- <details><summary>Compare filters and switch components off</summary><div>
+ <details><summary>Compare filters and individual components</summary><div>
  <p>Participant means with ${context.confidence}% intervals. Movement time includes errors and timeouts. Throughput combines speed and endpoint precision. Lag belongs to the filter alone.</p>
  <div class="tablewrap" role="region" tabindex="0" aria-label="Filter comparison, scroll horizontally"><table><thead><tr><th>Method</th><th>Miss rate</th><th>Time (s)</th><th>Throughput (bit/s)</th><th>Lag</th></tr></thead><tbody>${all.map(row).join("")}</tbody></table></div>
  <p>Against ${s.classic}, the validation-selected classical baseline, the learned filter alone reduced misses by ${pp(s.comparison.mean)} points (${range(s.comparison)}). In the fictional and procedurally varied forms, misses changed from ${ci(s.forms.raw.miss)} to ${ci(s.forms.full.miss)}.</p></div></details>
  <details><summary>Where it struggles and what the safety checks found</summary><div class="stack">
- <p><strong>Severity.</strong> Mild replay went from ${ci(s.conditions.Mild.raw.miss)} to ${ci(s.conditions.Mild.full.miss)}. Severe went from ${ci(s.conditions.Severe.raw.miss)} to ${ci(s.conditions.Severe.full.miss)}. The presets vary amplitude, not disease severity.</p>
+ <p><strong>Severity.</strong> Mild replay went from ${ci(s.conditions.Mild.raw.miss)} to ${ci(s.conditions.Mild.full.miss)}. Severe went from ${ci(s.conditions.Severe.raw.miss)} to ${ci(s.conditions.Severe.full.miss)}. The presets scale replay amplitude. They have no clinical meaning.</p>
  <p><strong>Hardest cases.</strong> The highest assisted error for a held-out participant was ${percent(s.highestMiss.full)} (file ${s.highestMiss.id}). The smallest paired improvement was ${pp(s.leastBenefit.benefit)} points. On the narrowest ring targets the assisted miss rate was ${percent(x.full.cells.at(-1)!.mean)}. Drags and intentional double clicks were not evaluated.</p>
  <p><strong>No added tremor.</strong> Assisted throughput was ${percent(s.noHarm.mean)} of unassisted throughput (${range(s.noHarm)}%). The ${context.budgets.noHarm}% simulation target ${s.noHarm.mean >= 0.97 ? "was met" : "was missed"}. This cannot establish no harm for real users.</p>
  <p><strong>Near misses.</strong> Across ${s.rescue.attempted.toLocaleString("en-US")} Moderate ring and form attempts, ${s.rescue.redirects} clicks were rescued. ${s.rescue.wrong} went to an incorrect target. ${s.rescue.redirects ? "That sample cannot establish a real-world error bound." : "The conditional error rate is undefined."} The model can be wrong about intent.</p>
@@ -83,11 +84,11 @@ export function evidence() {
 export function disclosure() {
   return `<section class="section two" id="responsibility"><div>${tag("Responsible AI")}<h2>Assistance has limits.</h2><p>${project.name} is an educational assistive software prototype. It is not a medical device. It has no clinical validation and does not diagnose or measure disease.</p></div>
  <div class="stack"><p><strong>People come first.</strong> Pen movements from one cohort do not represent everyone who uses a mouse. The next step is to co-design and test with people who have tremor, with consent and an easy way to stop.</p>
- <p><strong>A suggestion, never an automatic click.</strong> The displayed cursor determines direct hits. A near miss may be wrong. Keep assistance off for consequential tasks.</p>
+ <p><strong>A click is always required.</strong> The displayed cursor determines direct hits. A near miss may be wrong. Keep assistance off for consequential tasks.</p>
  <p><strong>Local by design.</strong> The main demo makes no requests after the initial files load. Motion stays in memory. Only saved settings persist. Downloads, external links and the optional install page are separate actions. Installation caches app files and may check for updates.</p>
  <div class="links"><a href="${repo}/blob/main/docs/RESPONSIBLE_AI.md">Safety and privacy</a><a href="${repo}/blob/main/docs/MODEL_CARD.md">Model card</a></div></div></section>
  <section class="section two" id="credits"><div>${tag("Credits and disclosure")}<h2>Open to inspection.</h2>
- <p>Substantial generative AI assistance was used. Claude helped draft the strategy and brief. Under ${project.author}’s direction, OpenAI Codex produced implementation, tests, draft documentation and the video pipeline. No language model runs in the product.</p></div><div class="stack">
+ <p>Substantial generative AI assistance was used. The brief credits Claude with strategy and specification drafting. Under ${project.author}’s direction, OpenAI Codex produced implementation, tests, draft documentation and the video pipeline. No language model runs in the product.</p></div><div class="stack">
  <p>Recordings from Isenkul and collaborators, <em>Parkinson Disease Spiral Drawings Using Digitized Graphics Tablet</em>. Adapted by filtering, rotating, scaling and resampling under ${context.data.license}.</p>
  <p>Requested citations include Isenkul et al., <em>Improved spiral test using digitized graphics tablet</em>, and Erdogdu Sakar et al., <em>Collection and Analysis of a Parkinson Speech Dataset</em>. The latter is a requested citation only.</p>
  <div class="links"><a href="https://archive.ics.uci.edu/dataset/${context.data.uci}">UCI dataset</a><a href="https://creativecommons.org/licenses/by/4.0/">Data license</a><a href="${repo}/blob/main/THIRD_PARTY_NOTICES.md">Full credits</a><a href="${repo}/blob/main/docs/AI_DISCLOSURE.md">AI disclosure</a><a href="${repo}/blob/main/LICENSE">MIT code</a></div></div></section>`;

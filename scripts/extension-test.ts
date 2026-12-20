@@ -7,6 +7,7 @@ import config from "../results/context.json" with { type: "json" };
 import { serve } from "./server.mjs";
 
 const capture = process.argv.includes("--capture");
+const trialPage = process.argv.includes("--demo") || capture;
 const live = process.argv.includes("--live");
 const root = "work/fixture";
 mkdirSync(root, { recursive: true });
@@ -24,7 +25,7 @@ writeFileSync(
 </main><output></output>
 <script>document.querySelectorAll("button").forEach(el=>el.addEventListener("click",()=>{document.querySelector("output").textContent+=el.id+" "}))</script></html>`,
 );
-const { server, url } = await serve(0, capture ? "dist" : root);
+const { server, url } = await serve(0, trialPage ? "dist" : root);
 const manifest = JSON.parse(readFileSync("work/extension/manifest.json", "utf8"));
 assert.deepEqual(manifest.permissions, ["activeTab", "scripting"]);
 assert(!manifest.host_permissions && !manifest.content_scripts && !manifest.background);
@@ -48,9 +49,9 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(live ? config.url : url, { waitUntil: "load" });
   page.on("request", (r) => requests.push(r.url()));
-  if (capture)
+  if (trialPage)
     await page
-      .locator("#evidence summary")
+      .locator("#try-extension summary")
       .first()
       .evaluate((el) => el.scrollIntoView({ block: "center" }));
   assert.equal(await page.locator("[data-legato-halo]").count(), 0);
@@ -128,14 +129,20 @@ try {
     await page.mouse.move(x, y, { steps: 8 });
     await page.waitForTimeout(75);
   }
-  if (capture) {
-    const first = page.locator("#evidence summary").first();
+  if (trialPage) {
+    const first = page.locator("#try-extension summary").first();
     const r = await first.boundingBox();
     assert(r);
     await approach(r.x - 2, r.y + r.height / 2);
     await halo.waitFor({ state: "visible", timeout: 3000 });
-    await page.screenshot({ path: "work/qa/extension.png" });
-    console.log("Active extension captured on", page.url());
+    if (capture) await page.screenshot({ path: "work/qa/extension.png" });
+    const panel = page.locator("#try-extension details");
+    assert.equal(await panel.getAttribute("open"), null);
+    await page.mouse.click(r.x - 2, r.y + r.height / 2);
+    assert.notEqual(await panel.getAttribute("open"), null, "Near miss at the project disclosure");
+    await page.keyboard.press("Escape");
+    assert.equal(await halo.count(), 0);
+    console.log("PASS native extension opened a disclosure on", page.url());
   } else {
     const history = async () => (await page.locator("output").textContent())?.trim();
     await approach(377, 174);
