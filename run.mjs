@@ -38,7 +38,10 @@ const tasks = {
   typecheck: () => node("node_modules/typescript/bin/tsc"),
   test: () => node("--test", "tests/*.test.ts"),
   build: () => script("build.mjs"),
-  e2e: () => script("browser.ts"),
+  e2e: () => {
+    script("browser.ts");
+    script("extension-test.ts");
+  },
   start: () => script("server.mjs"),
   measure: () => script("measure.ts"),
   images: () => script("media.ts", "images"),

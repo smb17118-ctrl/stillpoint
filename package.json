@@ -24,7 +24,6 @@
     "images": "node run.mjs images",
     "measure": "node run.mjs measure",
     "pilot": "node run.mjs pilot",
-    "publish-pages": "node run.mjs publish-pages",
     "docs": "node run.mjs docs",
     "review": "node run.mjs review",
     "audit": "node run.mjs audit"

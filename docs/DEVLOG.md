@@ -21,3 +21,6 @@ Two filters missed the same number of validation reaches. Participant averaging 
 
 ## Official held-out pass
 With selection pushed as dcffecd, ran the locked study once. The learned stabilizer also beat the strongest eligible classical setting on the registered comparison. Retain it. The primary result is unusually large, so present the absolute denominators, input scale, contact rule, timeouts, press-only sensitivity and separate spiral result. In particular, very few redirects occurred. Zero observed mistakes in that subset cannot establish a real-world bound. The quick recomputation of aggregate statistics passed. The runtime timing includes both networks and eight targets but excludes rendering.
+
+## December 19 · Opt-in assistance on a real page
+The first Linux build hit a browser dependency mismatch after the default CI image changed. Pinning the runner to Ubuntu 24.04 restored the deployment. The published site passed both desktop smoke sizes. Exercised the actual extension toolbar and popup from an isolated Chromium profile. A blank-space near miss reached Details on a fixture, while a direct adjacent Submit click kept its target. The helper also highlighted a disclosure on our public Pages deployment. Neither demonstration measures user benefit. Added a settings aid with separate, explicit persistence and deletion.

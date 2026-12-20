@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-Checkpoint B. M0–M3 built. One official held-out study is complete and logged. Selection, weights and controller are frozen. All current local checks including parity, four browser viewports, CSP, axe and recomputed statistics pass.
+M0–M3 and checkpoint B complete. Pages and CI pass at the evidence build. One logged test study. Built and tested the two-permission extension, including its native toolbar and a real disclosure on the live site. Calibration uses optional local settings.
 
 ## In progress
-Publish the evidence build and integrate user tools for the requested final storyboard.
+Integrate the browser self-test, pilot and calibration. The extension and self-test are required for final video scenes.
 
 ## Next
-Extension, calibration, self-test, pilot, browser rerun, offline distribution. Complete final media, submission checks, reviews and release. Never rerun the official study for these tasks.
+Complete the benchmark runner and offline file, then produce P0 submission assets and checks. Review, verify a clean clone and publish. Keep the official study locked.
 
 ## Blockers
-Use the extension popup's own local settings to keep the two-permission boundary. No login blocker.
+No authentication blocker. Extension preference storage is local to its popup to keep to the permitted permission pair.
 
 ## Questions for the human
-Try the live demo, confirm eligibility, review disclosure and personally upload video and Devpost fields.
+Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.

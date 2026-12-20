@@ -1,0 +1,6 @@
+.cal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.cal-field{position:relative;background-color:#eef5fe;border-radius:14px;border:1px solid #d7e4f4;height:210px;margin-top:14px;touch-action:none}
+.cal-field button[data-dot]{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;background:#125bc4;color:white;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px #2874d5;font-weight:700;font-size:16px;cursor:pointer}
+.cal-message{margin-top:14px;color:#3c5573;font-size:14px!important;line-height:1.45}
+.cal-actions [data-clear]{color:#1d4d82;text-decoration:underline;text-underline-offset:3px}
+.cal-box [hidden]{display:none!important}
