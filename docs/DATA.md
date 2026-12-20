@@ -11,3 +11,30 @@ The pipeline breaks non-increasing timestamps, large gaps and large jumps before
 A rank-stratified draw within each cohort assigns complete files, with both holdouts inaccessible to training. The dataset offers no independent identity verification. We treat its file identifiers as participant proxies. Neither the small control stratum nor the PD stratum establishes generalization to other conditions, pointing devices or real users. There are no mouse click labels. Our simulator supplies synthetic targets and voluntary motion.
 
 <!-- audit -->
+
+## Machine-generated audit
+
+| Observation | Value |
+|---|---|
+| Raw files / rows | 77 / 524,743 |
+| Static / dynamic / last-task files | 76 / 72 / 54 |
+| Cross-file repeated rows | 11,888 |
+| Repeated task copies excluded | 11 |
+| Ambiguous last tasks excluded for pressure | 36 |
+| Files with possible hover segments | 9 |
+| Usable files / spiral seconds | 75 / 3065.45 |
+| PD train / validation / test | 36 / 9 / 15 |
+| Control train / validation / test | 9 / 2 / 4 |
+| Coordinate minima and maxima | (16, -3) to (774, 445) |
+| Assumed mm per unit | 0.204 |
+| Most common intervals | 7 ms (about 143 Hz) and 9 ms (about 111 Hz) |
+| Interval extremes | -5633 to 6215 ms |
+| Large gaps / nonpositive steps | 101 / 2 |
+| Segment breaks | 107 |
+| Resampled rate / analysis band | 60 Hz / 3–12 Hz |
+| Trim per edge / retained minimum | 24 samples / 3 s |
+| Spectral spacing | 0.25 Hz |
+
+Interval and coordinate statistics follow task exclusions and precede continuity cuts. Files without a usable spiral are H_P000-0034, H_p000-0017. The split seed is recorded in [the split](../ml/split.json). Training, validation and testing use no overlapping files.
+
+Replay uses a pointer gain of 16 CSS px per assumed mm. Off = 0 mm (0.0 px), Mild = 0.35 mm (5.6 px), Moderate = 0.85 mm (13.6 px), Severe = 1.65 mm (26.4 px) radial RMS per segment. The demo chooses the first sufficiently long static segment in committed test order, rotates it and reflects it at the ends. No displayed demo click is a benchmark trial.

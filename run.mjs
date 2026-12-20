@@ -49,7 +49,7 @@ const tasks = {
   audit: () => script("lighthouse.mjs"),
   review: () => script("review.ts"),
   verify() {
-    for (const key of ["lint", "typecheck", "test", "build"]) run(key);
+    for (const key of ["lint", "typecheck", "test", "eval-quick", "build", "e2e"]) run(key);
   },
 };
 function run(name) {

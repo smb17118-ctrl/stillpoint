@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-M0–M2 public. Checkpoint A live smoke passed. Locked validation selection, exported weights and parity, tested safety and prepared the study runner. No test outcomes read at this commit.
+Checkpoint B. M0–M3 built. One official held-out study is complete and logged. Selection, weights and controller are frozen. All current local checks including parity, four browser viewports, CSP, axe and recomputed statistics pass.
 
 ## In progress
-M3. Start the registered test invocation. Inspect results/test_runs.json before any evaluation if resuming.
+Publish the evidence build and integrate user tools for the requested final storyboard.
 
 ## Next
-Publish the full results including failures, then author media, verify, add the extension and personal tools, and complete the reviews.
+Extension, calibration, self-test, pilot, browser rerun, offline distribution. Complete final media, submission checks, reviews and release. Never rerun the official study for these tasks.
 
 ## Blockers
-None. The Chrome storage API conflicts with the two-permission cap. Use extension-origin local settings.
+Use the extension popup's own local settings to keep the two-permission boundary. No login blocker.
 
 ## Questions for the human
-Confirm eligibility, share pointing feedback, review attribution and personally upload the video and Devpost entry.
+Try the live demo, confirm eligibility, review disclosure and personally upload video and Devpost fields.
