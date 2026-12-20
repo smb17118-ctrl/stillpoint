@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-M0–M3 and checkpoint B complete. Pages and CI pass at the evidence build. One logged test study. Built and tested the two-permission extension, including its native toolbar and a real disclosure on the live site. Calibration uses optional local settings.
+M0–M3 complete. The optional tools needed for the P0 story now work. Tested a native MV3 popup, personal settings, two randomized timing blocks and export, pilot aggregation, browser replay check, single-file download and a separate offline install scope. Sensitivity already ran with the locked study.
 
 ## In progress
-Integrate the browser self-test, pilot and calibration. The extension and self-test are required for final video scenes.
+Check the final web budgets and polish the submission story, assets, docs and verification.
 
 ## Next
-Complete the benchmark runner and offline file, then produce P0 submission assets and checks. Review, verify a clean clone and publish. Keep the official study locked.
+Generate and watch the storyboard and all gallery captures. Conduct reviews on the rendered materials. Verify from a clean clone and publish. Do not rerun or tune the held-out study.
 
 ## Blockers
-No authentication blocker. Extension preference storage is local to its popup to keep to the permitted permission pair.
+No authentication blocker. Extension storage is deliberately confined to the popup origin. No real pilot files.
 
 ## Questions for the human
 Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.

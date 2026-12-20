@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this prototype and the UCI source separately. See THIRD_PARTY_NOTICES.md for the requested dataset citations."
+title: "Legato Pointer"
+type: software
+authors:
+  - family-names: "Lee"
+    given-names: "Eunseong"
+version: "1.0.0"
+repository-code: "https://github.com/smb17118-ctrl/stillpoint"
+url: "https://smb17118-ctrl.github.io/stillpoint/"
+license: MIT
+abstract: "A browser-based educational prototype for cursor assistance and a simulated pointing benchmark with recorded pen motion. No clinical validation."
+keywords:
+  - accessibility
+  - pointing
+  - assistive technology
+  - human-computer interaction

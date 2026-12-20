@@ -33,9 +33,31 @@ try {
       `${quick.expected.raw[1]} of ${quick.expected.raw[0]}`,
     ),
   );
-  assert.deepEqual(errors, []);
+  assert.equal(errors.length, 0, errors.join("\n"));
   assert.deepEqual(later, []);
   await offline.close();
+  const pwa = await browser.newPage({ reducedMotion: "reduce" });
+  pwa.on("pageerror", (e) => errors.push(e.message));
+  pwa.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  const installURL = url + "install/";
+  await pwa.goto(installURL + "#offline");
+  await pwa.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 8000 });
+  assert.match(await pwa.locator("#offlineStatus").innerText(), /Offline copy ready/);
+  const scope = await pwa.evaluate(async () => (await navigator.serviceWorker.ready).scope);
+  assert.equal(scope, installURL);
+  assert.equal(await pwa.evaluate(async () => (await caches.keys()).length), 1);
+  await pwa.context().setOffline(true);
+  const reload = await pwa.reload();
+  assert(reload?.fromServiceWorker());
+  assert.equal(await pwa.locator("#modeText").innerText(), "Demo paused");
+  await pwa.locator("#playback").click();
+  await pwa.waitForTimeout(370);
+  assert(parseFloat(await pwa.locator("#elapsed").innerText()) > 0);
+  await pwa.close();
+  assert.equal(errors.length, 0, errors.join("\n"));
+  console.log("PASS isolated install scope and offline restart");
   const page = await browser.newPage({
     viewport: { width: 1366, height: 850 },
     deviceScaleFactor: shots ? 1.5 : 1,
@@ -141,7 +163,7 @@ try {
   }
   await press("#again");
   assert.equal(await page.evaluate(() => localStorage.length), 0);
-  assert.deepEqual(errors, []);
+  assert.equal(errors.length, 0, errors.join("\n"));
   assert.deepEqual(later, []);
   console.log(
     "PASS offline HTML, on-device simulation, calibration save/delete, pause, Escape and timed JSON",

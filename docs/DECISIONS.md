@@ -32,3 +32,6 @@ P1 features appear in the requested P0 storyboard. Implement them after the lock
 Use a nine-target ring with a larger accessible target and fixed default assistance. Both blocks get the same replay, or no added motion. The real user determines pace and movement. A miss leaves the target in place. Report successful selections per second and hit fraction, with no health interpretation. Do not label these counts ISO throughput or pool them with benchmark results. Repeat suppression is counted separately. Scores require a pointing device. Keyboard users can control the session and use the main form without motion.
 
 A single-file copy with CSP hashes works without a server. Keep the optional install path separate from the primary site so visitors do not register a service worker or start a cache download by default.
+
+## Browser bundle
+Generate the same readable HTML for ordinary, installed and file-based use. Keep motion inference in a single local script on the main site. Pack weights as little-endian Float32 after checking each element against the runtime conversion. Distribution size and original exported JSON size answer different questions. Local Lighthouse results use its standard mobile emulation over a compressed sub-path and are a lab reading on this machine, never a universal performance claim.

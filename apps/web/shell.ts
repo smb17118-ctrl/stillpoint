@@ -26,7 +26,13 @@ export function shell(below: string, intro: string, nav: string) {
  <div class="form-line"></div>
  <button id="cancel" type="button"><span>Cancel</span></button><button id="confirm" type="button"><span>Confirm refill</span></button>
  </div>
- <canvas id="drawing" aria-hidden="true"></canvas>
+ <svg id="drawing" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <rect stroke="#005fc1" stroke-width="2" fill="#0069c2" fill-opacity=".09" visibility="hidden"/>
+ <g stroke-dasharray="6 5"><g stroke="white" stroke-width="4.8"><polyline id="rawPath"/></g><use href="#rawPath" stroke="#D55E00" stroke-width="2.5"/></g>
+ <g stroke="white" stroke-width="4.8"><polyline id="stablePath"/></g><use href="#stablePath" stroke="#0072B2" stroke-width="2.5"/>
+ <circle stroke-width="3" opacity="0"/>
+ <path id="tip" stroke="white" stroke-width="3" d="M0 0 4 25 10 18 16 29 21 26 15 16 24 15Z"/>
+ </svg>
  </div>
  <div class="stage-foot"><span id="handoff">Move into the form to take over</span>${legend()}</div>
  </div>

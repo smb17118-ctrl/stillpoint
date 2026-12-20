@@ -2,6 +2,9 @@
   "files": {
     "includes": [
       "apps/**/*.ts",
+      "apps/**/*.js",
+      "tests/**/*.mjs",
+      "submission/pilot/*.mjs",
       "scripts/**/*.ts",
       "scripts/**/*.mjs",
       "packages/**/*.ts",

@@ -29,3 +29,9 @@ The first Linux build hit a browser dependency mismatch after the default CI ima
 Two timed blocks now run in random order. Exports contain counts and order only. The pilot script rejects extra fields and incomplete pairs. There are no participant exports or pilot findings. A separate browser automation example uses the same programmatic targeting instructions in both blocks. It is labeled as an illustration and never read by the pilot script.
 
 A downloadable standalone HTML file passed the demo and browser simulation with the browser offline. The quick CI regression uses a validation excerpt. For the shipped interactive check we use only the already public stage excerpt to keep the demo test-only. Its verification counts are saved separately as an illustrative code check. No cohort re-analysis or model changes were made. The optional controller sensitivity sweep was already included in the registered run.
+
+## December 19 · Separate offline installation
+A regression test caught an offline reload failure on the #offline fragment. Normalizing only the fragment and the index-document alias before matching the fixed asset list fixed it. Verified a controlled, disconnected restart. The main site never registers the worker. The separate install page explains the cache and possible browser update checks.
+
+## December 19 · First-paint performance
+The initial local mobile audit showed a serious performance gap even though the accessibility checks passed. Pre-rendered the HTML using the same templates, enabled gzip on the local static server and packed each learned float at the runtime's original Float32 precision with a value-by-value build assertion. A Chromium trace then isolated a long first canvas command on the laptop. Moving the stage overlay to SVG removed that initialization cost. The live spectrum and personal test retain on-demand canvas rendering. Pack only the intent model in the extension.

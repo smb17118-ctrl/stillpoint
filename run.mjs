@@ -34,7 +34,17 @@ const tasks = {
   eval: () => script("evaluate.ts", ...process.argv.slice(3)),
   "eval-quick": () => script("quick.ts"),
   lint: () =>
-    node("node_modules/@biomejs/biome/bin/biome", "lint", "apps", "packages", "scripts", "tests", "run.mjs"),
+    node(
+      "node_modules/@biomejs/biome/bin/biome",
+      "lint",
+      "--diagnostic-level=warn",
+      "apps",
+      "packages",
+      "scripts",
+      "tests",
+      "submission/pilot",
+      "run.mjs",
+    ),
   typecheck: () => node("node_modules/typescript/bin/tsc"),
   test: () => node("--test", "tests/*.test.ts", "tests/*.test.mjs"),
   build: () => script("build.mjs"),

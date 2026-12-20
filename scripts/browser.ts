@@ -131,9 +131,9 @@ try {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(url);
   assert.equal(await page.locator("#modeText").innerText(), "Demo paused");
-  const before = await page.locator("#drawing").evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+  const before = await page.locator("#drawing").evaluate((c) => c.outerHTML);
   await page.waitForTimeout(420);
-  assert.equal(before, await page.locator("#drawing").evaluate((c) => (c as HTMLCanvasElement).toDataURL()));
+  assert.equal(before, await page.locator("#drawing").evaluate((c) => c.outerHTML));
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement?.className), "skip");
   await page.keyboard.press("Enter");

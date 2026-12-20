@@ -2,8 +2,8 @@ import { limit, norm, type Point, pt, RATE, rect, type Target } from "../../pack
 import { type Level, replay } from "../../packages/core/motion.ts";
 import { repeatGuard } from "../../packages/core/safety.ts";
 import recording from "../../results/replay.json" with { type: "json" };
-import { cursor, halo, line, plot, surface } from "./draw.ts";
-import { cfg, engine, intent, methodText, policyText, resolve } from "./engine.ts";
+import { plot } from "./draw.ts";
+import { cfg, engine, intent, resolve } from "./engine.ts";
 import { choose, el, icon, onChoice, set } from "./ui.ts";
 
 export const keys = ["remind", "hours", "details", "close", "cancel", "confirm"];
@@ -35,13 +35,18 @@ export function tween(a: Point, b: Point, t: number) {
 export function stage(initialStrength = 1) {
   const field = el("field"),
     form = el("form"),
-    drawing = el<HTMLCanvasElement>("drawing"),
+    drawing = document.querySelector<SVGSVGElement>("#drawing")!,
+    links = {
+      raw: drawing.querySelector("#rawPath")!,
+      stable: drawing.querySelector("#stablePath")!,
+      tip: drawing.querySelector("#tip")!,
+      halo: drawing.querySelector("rect")!,
+      flash: drawing.querySelector("circle")!,
+    },
     slider = el<HTMLInputElement>("strength");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
   el("touchNote").hidden = !touch;
-  el("method").innerHTML = methodText;
-  el("policy").innerHTML = policyText;
   let mode: "auto" | "paused" | "manual" = reduced.matches ? "paused" : "auto";
   let on = false,
     level: Level = "Moderate",
@@ -63,17 +68,24 @@ export function stage(initialStrength = 1) {
   let press: { p: Point; path: Point[] } | undefined;
   let hand = engine(strength)(),
     active = false,
+    spectrumVisible = false,
     visible = true;
   let blocked = repeatGuard();
   const play = el("playback");
   const detail = "Your next pickup is ready to schedule.";
   const current = () => (on ? steady : raw);
   const point = () => current().at(-1) ?? user;
+  let initialized = false;
   function resize() {
     form.style.setProperty("--formScale", String(Math.min(1, (field.clientWidth - 20) / 424)));
     buttons = targets(field);
+    if (!initialized) {
+      initialized = true;
+      sample();
+      requestAnimationFrame(frame);
+    }
     render();
-    plot(raw, steady);
+    if (spectrumVisible) plot(raw, steady);
   }
   function counters() {
     set("hits", hits);
@@ -176,24 +188,45 @@ export function stage(initialStrength = 1) {
     activate(d.selected, d.rescued);
   }
   function render() {
-    const { c } = surface(drawing);
-    if (!raw.length || (!inside && mode === "manual" && !press)) return;
-    const p = point();
-    if (on) halo(c, p, intent(steady, buttons));
-    if (trails !== "Stabilized") line(c, raw.slice(-86), true);
-    if (trails !== "Raw") line(c, steady.slice(-86), false);
-    if (flash && tick - flash.frame < 24) {
-      const r = (tick - flash.frame) / 24;
-      c.save();
-      c.beginPath();
-      c.arc(flash.p.x, flash.p.y, 9 + 24 * r, 0, Math.PI * 2);
-      c.globalAlpha = 1 - r;
-      c.lineWidth = 3;
-      c.strokeStyle = flash.good ? "#145bc7" : "#b04000";
-      c.stroke();
-      c.restore();
+    if (!raw.length || (!inside && mode === "manual" && !press)) {
+      drawing.style.display = "none";
+      return;
     }
-    cursor(c, on && press ? press.p : p, on ? "#064c9f" : "#18283d", 0.91);
+    drawing.style.display = "block";
+    const p = point(),
+      tip = on && press ? press.p : p;
+    const t = on ? intent(steady, buttons) : undefined;
+    const setPath = (el: Element, path: Point[], show: boolean) => {
+      const points = show
+        ? path
+            .slice(-86)
+            .map((v) => `${v.x.toFixed(1)},${v.y.toFixed(1)}`)
+            .join(" ")
+        : "";
+      el.setAttribute("points", points);
+    };
+    setPath(links.raw, raw, trails !== "Stabilized");
+    setPath(links.stable, steady, trails !== "Raw");
+    links.tip.setAttribute("transform", `translate(${tip.x} ${tip.y}) scale(.91)`);
+    links.tip.setAttribute("fill", on ? "#064c9f" : "#18283d");
+    links.halo.setAttribute("visibility", on ? "visible" : "hidden");
+    if (on) {
+      const w = t ? t.w + 12 : 30,
+        h = t ? t.h + 12 : 30;
+      links.halo.setAttribute("x", String((t ?? p).x - w / 2));
+      links.halo.setAttribute("y", String((t ?? p).y - h / 2));
+      links.halo.setAttribute("width", String(w));
+      links.halo.setAttribute("height", String(h));
+      links.halo.setAttribute("rx", t ? "11" : "15");
+    }
+    const phase = flash ? (tick - flash.frame) / 24 : 1;
+    links.flash.setAttribute("opacity", String(Math.max(0, 1 - phase)));
+    if (flash && phase < 1) {
+      links.flash.setAttribute("cx", String(flash.p.x));
+      links.flash.setAttribute("cy", String(flash.p.y));
+      links.flash.setAttribute("r", String(9 + 24 * phase));
+      links.flash.setAttribute("stroke", flash.good ? "#145bc7" : "#b04000");
+    }
   }
   function sample() {
     const auto = mode !== "manual";
@@ -220,7 +253,7 @@ export function stage(initialStrength = 1) {
     }
     tick++;
     if (tick % 6 === 0 && !confirmed) counters();
-    if (tick % 12 === 0) plot(raw, steady);
+    if (spectrumVisible && tick % 12 === 0) plot(raw, steady);
     if (auto && tick >= 250) {
       on = !on;
       fresh();
@@ -247,6 +280,7 @@ export function stage(initialStrength = 1) {
   }
   function take(e: PointerEvent) {
     if (e.pointerType === "touch") return;
+    if (!initialized) resize();
     const lastUser = user;
     pointer(e);
     const moving = norm(lastUser, user) > 0;
@@ -328,7 +362,7 @@ export function stage(initialStrength = 1) {
     strength = initialStrength;
     fresh();
     render();
-    plot(raw, steady);
+    if (spectrumVisible) plot(raw, steady);
   };
   play.onclick = () => {
     if (mode === "auto") mode = "paused";
@@ -353,14 +387,20 @@ export function stage(initialStrength = 1) {
   const watch = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
   });
-  watch.observe(el("drawing"));
+  watch.observe(field);
   new ResizeObserver(resize).observe(field);
-  new ResizeObserver(() => plot(raw, steady)).observe(el("spectrum"));
-  resize();
+  const visualization = el("spectrum");
+  new IntersectionObserver(
+    ([e]) => {
+      spectrumVisible = e.isIntersecting;
+      if (spectrumVisible) plot(raw, steady);
+    },
+    { rootMargin: "120px" },
+  ).observe(visualization);
+  new ResizeObserver(() => {
+    if (spectrumVisible) plot(raw, steady);
+  }).observe(visualization);
   fresh();
-  sample();
-  render();
-  requestAnimationFrame(frame);
   let count = 0;
   const loadComplete = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming;
   new PerformanceObserver((list) => {

@@ -1,0 +1,59 @@
+{
+  "source": "Local gzip HTTP sub-path, default Lighthouse mobile simulation, no external service.",
+  "timestamp": "2026-12-20T01:45:26.163Z",
+  "version": "13.0.3",
+  "browser": "Chrome/147.0.0.0",
+  "performance": 100,
+  "accessibility": 100,
+  "jsBytes": 127537,
+  "jsGzipBytes": 78473,
+  "measures": {
+    "first-contentful-paint": 1034.6255999999998,
+    "largest-contentful-paint": 1439.2511999999997,
+    "total-blocking-time": 0,
+    "cumulative-layout-shift": 0,
+    "speed-index": 1488.6851580109164
+  },
+  "axe": [
+    {
+      "width": 1366,
+      "height": 768,
+      "initial": 3,
+      "later": 0,
+      "axe": {
+        "rules": 45,
+        "violations": []
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "initial": 3,
+      "later": 0,
+      "axe": {
+        "rules": 45,
+        "violations": []
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "initial": 3,
+      "later": 0,
+      "axe": {
+        "rules": 45,
+        "violations": []
+      }
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "initial": 3,
+      "later": 0,
+      "axe": {
+        "rules": 45,
+        "violations": []
+      }
+    }
+  ]
+}

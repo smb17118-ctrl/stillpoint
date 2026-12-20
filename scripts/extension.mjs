@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
 import c from "../project.json" with { type: "json" };
+import { networkPlugin } from "./packed.mjs";
 
 export function archive(entries) {
   const zip = {};
@@ -34,6 +35,7 @@ export async function extension() {
       target: "chrome120",
       format: "iife",
       bundle: true,
+      plugins: [networkPlugin(true)],
       write: false,
       legalComments: "none",
     });
