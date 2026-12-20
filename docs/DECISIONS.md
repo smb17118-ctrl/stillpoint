@@ -42,3 +42,5 @@ Show the engineered miss sequence as an explicitly scripted Severe replay, disti
 ## How to show the extension
 Use the project's own low-risk help disclosure. It lets a reader inspect the same real DOM event handling used in the test without trying an account, form or purchase. Direct clicks open it normally. The blank margin is never a hidden button. A near miss still has to qualify under the ordinary policy. Other tabs have separate activation state.
 
+## Handoff
+The generator reads the public commit, not a recursive snapshot of the workspace. That keeps personal recordings and data out of release archives. The submission ZIP adds only a revision pointer, a self-contained offline build and text fields copied from the reviewed draft. First-person details and account actions stay with the author. Further language, touch-pointing and dragging work is deferred. Each needs separate feedback and testing. The interface stays in English and phone visitors can operate the replay.

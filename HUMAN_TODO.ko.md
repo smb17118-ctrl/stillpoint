@@ -14,6 +14,8 @@
 - [ ] [GitHub 저장소](https://github.com/smb17118-ctrl/stillpoint)와 [시연 페이지](https://smb17118-ctrl.github.io/stillpoint/)를 각각 여세요. 저장소는 이미 공개됐습니다. 확인용 로그인은 필요 없습니다. 관리할 때만 GitHub → **Sign in**에서 `smb17118-ctrl` 계정을 쓰세요.
 - [ ] 저장소 → **Actions** → **Verify and deploy**에서 최신 실행을 확인하고 [Releases](https://github.com/smb17118-ctrl/stillpoint/releases/latest)에서 제출 파일이 열리는지 확인하세요. 저장소를 새로 만들거나 다시 배포할 필요가 없습니다.
 
+- [ ] 한 번에 받으려면 릴리스에서 `legato-pointer-submission.zip`을 내려받고 압축을 푸세요. 제출용 원고·영상·이미지는 `submission/`에, 입력란별 복사용 텍스트는 `copy/`에 있습니다. 로컬 작업본에서는 `release/copy/`를 열면 됩니다. `copy/devpost-story.txt`와 `copy/youtube-description.txt`에는 입력할 본문만 담겨 있습니다. 파일럿 결과나 개인 설명을 추가했다면 수정한 최신 원고를 쓰세요.
+
 ## 3. 직접 체감해 보기 · 2분
 
 - [ ] PC에서 시연 → **Tremor replay → Moderate** → **Legato Pointer → Off** → 가상 양식의 **Confirm refill**을 눌러 보세요. **On**으로 바꿔 다시 누르세요. 실제 주문은 없습니다.

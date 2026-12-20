@@ -15,7 +15,7 @@ writeFileSync("dist/index.html", render("web"));
 writeFileSync(
   "dist/styles.css",
   ["apps/web/styles.css", "apps/web/tools.css", "apps/shared/calibration.css"]
-    .map((f) => readFileSync(f, "utf8"))
+    .map((f) => readFileSync(f, "utf8").replaceAll("\r\n", "\n"))
     .join("\n"),
 );
 await extension();

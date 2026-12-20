@@ -32,3 +32,8 @@ Run `npm run submission-check` from a full clone with the locked Node dependenci
 
 `npm run review` opens the local Markdown preview and the built site in isolated Chromium profiles. It leaves screenshots in work/review/. Add `-- --live` to review the deployed site instead. The preview is a reading aid. Devpost may style Markdown differently. `npm run links` resolves local targets, anchors, Git objects, intended release resources and the external source ledger without network access. After publication, `npm run links -- --online` checks the public project links and distribution files. For a separate check of the outside sources in the submission, `npm run links -- --references` reports actual HTTP statuses. Services can challenge automated clients. In that case read the original entry separately. These reviewer commands are outside the product.
 
+## Prepare local release files
+
+From a clean, fully committed clone with dependencies installed, run `npm run verify` followed by `npm run release`. The latter writes files under release/ and never publishes them. The submission ZIP uses the committed public files, the standalone HTML page, a source revision note and the selected form fields under copy/. Compare the fields with the original write-up after any author edits. The kit has no Git history, so clone the repository to verify chronology.
+
+The release task checks all archive members after compression and emits a checksum list for the ZIP, extension, HTML, MP4 and subtitles. The project brief, raw recordings, pilot exports, local audio source and build environment are excluded. A recording mixed into a film is part of that film. Review it before sharing.

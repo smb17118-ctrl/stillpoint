@@ -94,6 +94,12 @@ const tasks = {
     script("check.ts");
   },
   smoke: () => script("smoke.ts"),
+  release: () => {
+    script("build.mjs");
+    publicationNumbers();
+    script("check.ts");
+    script("release.mjs");
+  },
   links: () => {
     script("build.mjs");
     script("links.ts", ...process.argv.slice(3));

@@ -30,7 +30,8 @@
     "audit": "node run.mjs audit",
     "numbers-lint": "node run.mjs numbers-lint",
     "links": "node run.mjs links",
-    "smoke": "node run.mjs smoke"
+    "smoke": "node run.mjs smoke",
+    "release": "node run.mjs release"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.8",
