@@ -22,3 +22,8 @@ The provisional exact floating-point comparator would have ranked two mathematic
 
 ## Extension permissions
 The Chrome storage API requires the additional storage permission. Preserve the strict two-permission boundary by persisting settings in localStorage on the extension popup's own origin only. Page code and content scripts never use the host site's storage. The extension does not move the OS pointer. Use a conservative allowlist and explicit opt-in per tab.
+
+## Presentation of the locked result
+The main product uses the validation-selected learned filter. Standardize displays to one decimal place for percentage points, with absolute counts nearby. Show uncertainty across participant files. Attribute the large starting error partly to the chosen gain, small targets and requiring press and release to succeed. Limit the no-harm statement to the ratio in this controller. Distinguish signal attenuation on drawings from the pointing result. Never suggest that the study participants clicked.
+
+P1 features appear in the requested P0 storyboard. Implement them after the locked results and before final gallery and video capture to avoid duplicating the recording process. Keep an independently runnable web demo throughout.
