@@ -1,0 +1,13 @@
+# Motion library
+
+The primary source and both requested citations appear in [the notices](../THIRD_PARTY_NOTICES.md). [Data audit](../results/data.json), [participant spectra](../results/library.json), [split](../ml/split.json) and [preprocessing](../ml/preprocess.py) are machine readable. The archive is downloaded from UCI, pinned by digest and read in memory without extracting arbitrary paths.
+
+Each file has semicolon-separated integer x, y, z, pressure, grip angle, timestamp and task ID. Static and dynamic spiral IDs are unambiguous. UCI describes a hover stability task. Both bundled readmes instead describe circular movement for the last ID. We discard all copies of identical tasks across files, then retain only unique, entirely zero-pressure versions of that last task as possible hover recordings. They are never used in the primary endpoint. A no-overlap assertion covers the remaining raw rows. Cases sharing an entire task are quarantined in training among PD files. Control files share a copied task which is discarded throughout.
+
+The archive has no physical time or distance calibration. We infer milliseconds from timestamp increments and drawing durations. The pitch from the [Wacom specifications](https://101.wacom.com/productsupport/cintiq_manual/Cintiq12WX_UserManual_Final.pdf#page=58) provides a conditional conversion assuming native resolution, one stored coordinate unit per pixel. Varying x extents at similar y spans suggest this assumption need not hold. Scaling to preset RMS cancels the common factor. These are illustrative settings and should never be read as diagnoses or participant severity.
+
+The pipeline breaks non-increasing timestamps, large gaps and large jumps before interpolation. It interpolates on a dense grid, anti-aliases with polyphase resampling, filters both axes with a zero-phase Butterworth band-pass and trims both edges. Spectra use Welch density summed across axes and weighted by usable duration. A band-limited residual includes quantization, drawing corrections and noise. It cannot establish the source of an oscillation. The eligibility table is descriptive and was generated before applying any assistance.
+
+A rank-stratified draw within each cohort assigns complete files, with both holdouts inaccessible to training. The dataset offers no independent identity verification. We treat its file identifiers as participant proxies. Neither the small control stratum nor the PD stratum establishes generalization to other conditions, pointing devices or real users. There are no mouse click labels. Our simulator supplies synthetic targets and voluntary motion.
+
+<!-- audit -->
