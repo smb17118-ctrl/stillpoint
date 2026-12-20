@@ -1,0 +1,16 @@
+work/
+.node/
+node_modules/
+__pycache__/
+dist/
+.venv/
+*.pyc
+*.log
+.env*
+docs/MASTER_BRIEF.md
+submission/pilot/data/*
+!submission/pilot/data/.gitkeep
+submission/video/voiceover.wav
+.DS_Store
+playwright-report/
+test-results/

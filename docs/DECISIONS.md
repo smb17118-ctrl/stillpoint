@@ -1,0 +1,8 @@
+# Decisions
+
+## Inception · December 19, 2026 (Pacific)
+- The official schedule, required items, entries by individuals, prize count and disclosure rule agree with the brief. The overview explicitly restricts participation to students above the age of majority. The rules also mention permission for minors. Use the stricter listing and ask the organizer if unclear. Impact is named in the rules. Do not present an inferred weighting as official. The two posted updates concern sponsor benefits.
+- Both proposed bare names already occur on Devpost. The fallback also names an accessibility browser. Use the qualified **Legato Pointer** throughout, configured in project.json. No identical entry or assistive tool surfaced in the exact phrase searches. This is a naming check only. Keep the explicitly authorized stillpoint repository path.
+- The unmodified author brief is local at docs/MASTER_BRIEF.md. It contains private planning material and publication permissions. It is excluded from Git and distribution. Public implementation requirements and scientific commitments belong here and in the protocol.
+- The requested specific coding model alias is unverified in this session. Attribute implementation to OpenAI Codex, identify Claude as reported by the author, and leave personal claims for confirmation.
+- Windows host, Node and TypeScript. Use one cross-platform Node runner and npm scripts. Esbuild and the DOM keep the shipped app small and avoid any runtime dependency. Use Python only for data and learning. Media uses browser rendering and FFmpeg.

@@ -1,0 +1,44 @@
+{
+  "name": "stillpoint",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node run.mjs setup",
+    "data": "node run.mjs data",
+    "train": "node run.mjs train",
+    "eval": "node run.mjs eval",
+    "eval-quick": "node run.mjs eval-quick",
+    "test": "node run.mjs test",
+    "e2e": "node run.mjs e2e",
+    "build": "node run.mjs build",
+    "video": "node run.mjs video",
+    "submission-check": "node run.mjs submission-check",
+    "verify": "node run.mjs verify",
+    "lint": "node run.mjs lint",
+    "typecheck": "node run.mjs typecheck",
+    "start": "node run.mjs start",
+    "images": "node run.mjs images",
+    "measure": "node run.mjs measure",
+    "pilot": "node run.mjs pilot",
+    "publish-pages": "node run.mjs publish-pages",
+    "docs": "node run.mjs docs",
+    "review": "node run.mjs review",
+    "audit": "node run.mjs audit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.8",
+    "@types/node": "24.12.0",
+    "@types/chrome": "0.1.38",
+    "axe-core": "4.11.1",
+    "esbuild": "0.27.4",
+    "fflate": "0.8.2",
+    "lighthouse": "13.0.3",
+    "marked": "17.0.4",
+    "playwright": "1.59.1",
+    "typescript": "5.9.3"
+  }
+}
