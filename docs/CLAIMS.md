@@ -43,3 +43,9 @@ All dates are access dates in UTC. Each entry limits the claims the project make
 - The published action repositories [checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node), [upload-pages-artifact](https://github.com/actions/upload-pages-artifact) and [deploy-pages](https://github.com/actions/deploy-pages) each list MIT. For the individual tool records see [notices](../THIRD_PARTY_NOTICES.md).
 
 - [YouTube subtitles and timed files](https://support.google.com/youtube/answer/2734796?hl=en), [custom thumbnails](https://support.google.com/youtube/answer/72431?hl=en) and the two Devpost help articles above were reviewed again for the handoff on 2026-12-20. Form details can vary by event. Time estimates in the checklist are planning estimates.
+
+- The [short UCI record](https://archive.ics.uci.edu/dataset/395) and [DOI resolver](https://doi.org/10.24432/C5Q01S) both led to the canonical tablet dataset page on 2026-12-20. The [YouTube Studio sign-in](https://studio.youtube.com/) in the personal checklist is an account action link from the upload guide, not a source of study data.
+
+
+- Link check on 2026-12-20. A bare automated HTTP request to the zeroTremor project returned 403. The project's own public Devpost text was separately opened and the synthetic test description confirmed. The Song abstract was likewise read at PubMed independently of a 203 response to the command-line check. Neither web service is required to run the app.
+

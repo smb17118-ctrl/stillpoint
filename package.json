@@ -27,7 +27,10 @@
     "pilot": "node run.mjs pilot",
     "docs": "node run.mjs docs",
     "review": "node run.mjs review",
-    "audit": "node run.mjs audit"
+    "audit": "node run.mjs audit",
+    "numbers-lint": "node run.mjs numbers-lint",
+    "links": "node run.mjs links",
+    "smoke": "node run.mjs smoke"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.8",

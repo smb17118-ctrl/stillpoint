@@ -15,6 +15,13 @@ const call = (exe, ...args) => {
 };
 const node = (...args) => call(process.execPath, ...args);
 const script = (name, ...args) => node(`scripts/${name}`, ...args);
+function publicationNumbers() {
+  script("context.ts", "--check");
+  script("publish.ts", "--check");
+  script("media.ts", "--check");
+  script("credits.mjs", "--check");
+  script("audit-numbers.ts");
+}
 const tasks = {
   setup() {
     if (!existsSync("node_modules/esbuild")) {
@@ -62,24 +69,51 @@ const tasks = {
   images: () => {
     script("build.mjs");
     script("media.ts", "images");
+    script("assets.ts", "--record");
   },
   video: () => {
     script("build.mjs");
     script("media.ts", "video");
+    script("assets.ts", "--record", "--video");
   },
   pilot: () => {
     node("submission/pilot/aggregate.mjs");
     script("publish.ts");
   },
   docs: () => script("publish.ts"),
-  "submission-check": () => script("check.ts"),
+  "numbers-lint": () => {
+    if (process.argv[2] && process.argv[2] !== "verify") script("build.mjs");
+    publicationNumbers();
+  },
+  "submission-check": () => {
+    if (process.argv[2] && process.argv[2] !== "verify") {
+      script("build.mjs");
+      publicationNumbers();
+    }
+    script("check.ts");
+  },
+  smoke: () => script("smoke.ts"),
+  links: () => {
+    script("build.mjs");
+    script("links.ts", ...process.argv.slice(3));
+  },
   audit: () => script("lighthouse.mjs"),
   review: () => {
     script("build.mjs");
     script("review.ts", ...process.argv.slice(3));
   },
   verify() {
-    for (const key of ["lint", "typecheck", "test", "eval-quick", "build", "e2e"]) run(key);
+    for (const key of [
+      "lint",
+      "typecheck",
+      "test",
+      "eval-quick",
+      "build",
+      "e2e",
+      "numbers-lint",
+      "submission-check",
+    ])
+      run(key);
   },
 };
 function run(name) {

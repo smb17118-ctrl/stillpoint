@@ -44,3 +44,9 @@ A full second clone and the pinned UCI ZIP reproduced the data audit, source spl
 
 At narrow widths the mouse requirement was below the fold, and changing the replay would enter a mode that requires a mouse. Put that note above the stage on touch-only devices and let those viewers adjust the running replay, with Pause and Reset still available. Added touch regression coverage and repeated the mobile audit. The guide, spectrum axes and video chapter times now draw from the same configuration record.
 
+
+## December 19 · Publication checks
+Added an independent rendered-figure lookup alongside exact text regeneration. Link checking caught package identifiers interpreted by Markdown as email addresses, now shown as code. The verifier reads MP4 sample timing, GIF delays and PNG dimensions, checks model and media digests, validates both human fields, and maps local links to paths and anchors. Damaged copies of all three media formats failed the parser checks. The complete local npm verification passed, including the actual Chromium toolbar test.
+
+The first timed self-review surfaced two presentation weaknesses. The high unassisted rate needed context closer to the headline. The optional Chrome helper needed a concrete low-risk task and a sharper distinction from the cursor correction in the virtual form.
+

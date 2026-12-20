@@ -1,0 +1,72 @@
+{
+  "details": {
+    "codec": "avc1",
+    "width": 1920,
+    "height": 1080,
+    "frames": 4050,
+    "seconds": 135,
+    "fps": 30,
+    "audio": false,
+    "fastStart": true
+  },
+  "animation": {
+    "width": 810,
+    "height": 540,
+    "frames": 60,
+    "centiseconds": 400
+  },
+  "dimensions": {
+    "01-same-motion.png": [
+      1500,
+      1000
+    ],
+    "02-spectrum.png": [
+      1500,
+      1000
+    ],
+    "03-evidence.png": [
+      1500,
+      1000
+    ],
+    "04-architecture.png": [
+      1500,
+      1000
+    ],
+    "05-extension.png": [
+      1500,
+      1000
+    ],
+    "06-self-test.png": [
+      1500,
+      1000
+    ],
+    "thumbnail.png": [
+      1500,
+      1000
+    ],
+    "video-thumbnail.png": [
+      1280,
+      720
+    ]
+  },
+  "sha256": {
+    "results/replay.json": "cb46f52922bded136f5cd9fbb9ab83c3fbc6519ccb64d600d495b7daac1261cf",
+    "results/selection.json": "fb2838d60480c8f6041c8d49caeb478ed864b8ecc607ec7c1869ddec76abb546",
+    "results/study.json": "0ed9298984ee29a0be34676dcdfbbbcf5bc336d439cc09e7fc188adbcaa7db98",
+    "results/runtime.json": "cdc55048b7decb8d55f3986337f2b7e3cbcad30f7f51b21e3d249c9b6f0efa1b",
+    "results/storyboard.json": "94544b09f5123dde54445e778cd9936fa69624dd7b7291708fab59e426c2db18",
+    "results/illustration.json": "f702b4b1bda96366a276e974b2caad6134c8b6aa5c00129d8ddc0eaf0a5d7c0e",
+    "ml/weights.json": "832b8732e2dac84aadf9a44a913379d44a583567123803487c89bce9a1021e50",
+    "submission/images/01-same-motion.png": "7e283333da0f10dd647d41fb195f5e7a0fe6b5e224ecadf303f0f73762209804",
+    "submission/images/02-spectrum.png": "1e334f88739b83f6f48805c16fb89cc1a4141ca1971d605e5022899aaecc8c9c",
+    "submission/images/03-evidence.png": "485df45ba09025dfee7ef8d472f7bd20b0a782038166bdba6098fa0f28f22a9f",
+    "submission/images/04-architecture.png": "30753dbcf583f8fa6d1861df93aedaf4b784ced69338c928c9fa5875ce624916",
+    "submission/images/05-extension.png": "d3f2e03035bdf52239e8a3419b507890865e53e75dc657162779eb534325c2d9",
+    "submission/images/06-self-test.png": "a7019c16c09f8caa258c74c6841a86127ba7362d08e713ad3180130932fe5ee8",
+    "submission/images/thumbnail.png": "8f8e98fb40e1d5fe1a5c5e45e4c7d9a496d9432715e2130b7465405dac73a476",
+    "submission/images/video-thumbnail.png": "7cbda91fbf5dfa963cf3ef59cd608d6988a70b7d9fc994ac9426fc1c120d931a",
+    "submission/images/thumbnail.gif": "ca9fc4a462c3e9e2ba8dc7c4cbe43ea52b9865ac6c088068e5a2b624f739681c",
+    "submission/video/legato-pointer.mp4": "29ce35871901b1a24a55f0813d7f10a0ffcb7c651764e7ba75c87060535fae67",
+    "submission/video/captions.srt": "d980bd030469942c11c700235f92e25a0c3922206a6b9fc867c4bf42a8b660f9"
+  }
+}

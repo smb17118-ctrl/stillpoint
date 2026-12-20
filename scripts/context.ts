@@ -1,6 +1,7 @@
+import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
 import project from "../project.json" with { type: "json" };
-import { prereg, save } from "./io.ts";
+import { prereg, read, save } from "./io.ts";
 
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const first = git("rev-list", "--max-parents=0", "HEAD").split("\n")[0];
@@ -90,4 +91,6 @@ const context = {
   eventWeight: { innovation: 25, technical: 25, functionality: 20, presentation: 10, duplicate: 20 },
   example: ["Node 24", "Python 3.14", "Manifest V3", "MV3", "OpenAI", "MIT", "19 December 2026"],
 };
-save("results/context.json", context);
+if (process.argv.includes("--check"))
+  assert.deepEqual(read("results/context.json"), context, "Regenerate the source record");
+else save("results/context.json", context);

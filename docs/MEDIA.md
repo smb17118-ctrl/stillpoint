@@ -25,3 +25,10 @@ Use `npm run setup` before building if you want the reference Python environment
 - [Rendering](../scripts/media.ts) requests the individual frames in order through Playwright. FFmpeg consumes the frame stream and writes an H.264 MP4. A separate palette pass encodes the looping GIF. Video and images are checked from their binary headers. The film has hard-coded English captions so it can be understood without sound.
 
 Motion is adapted by filtering, resampling, rotating and scaling from the UCI collection by Isenkul and collaborators, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [the required citations and credits](../THIRD_PARTY_NOTICES.md).
+
+## Check the package
+
+Run `npm run submission-check` from a full clone with the locked Node dependencies. It builds the static pages and extension, compares generated text, maps rendered figures to the stored inputs, inspects the subtitle sequence, parses the media headers and checks file digests. The MP4 check reads the video track, codec, dimensions, sample counts and timing table. The GIF check counts frames and delays. The saved [manifest](../results/media.json) covers the distributed media and the principal experiment files behind the illustrations. The image and film commands refresh the manifest when rendering. Inspect regenerated media before sharing.
+
+`npm run review` opens the local Markdown preview and the built site in isolated Chromium profiles. It leaves screenshots in work/review/. Add `-- --live` to review the deployed site instead. The preview is a reading aid. Devpost may style Markdown differently. `npm run links` resolves local targets, anchors, Git objects, intended release resources and the external source ledger without network access. After publication, `npm run links -- --online` checks the public project links and distribution files. For a separate check of the outside sources in the submission, `npm run links -- --references` reports actual HTTP statuses. Services can challenge automated clients. In that case read the original entry separately. These reviewer commands are outside the product.
+

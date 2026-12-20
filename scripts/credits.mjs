@@ -36,7 +36,7 @@ const table = (rows) =>
   [
     "| Package and version | Declared license |",
     "|---|---|",
-    ...rows.map(([name, lic]) => `| ${name} | ${lic} |`),
+    ...rows.map(([name, lic]) => `| \`${name}\` | ${lic} |`),
   ].join("\n");
 const file = "THIRD_PARTY_NOTICES.md";
 const marker = "<!-- generated inventory -->";
