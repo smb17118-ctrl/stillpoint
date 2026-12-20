@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-M0–M3 complete. The optional tools needed for the P0 story now work. Tested a native MV3 popup, personal settings, two randomized timing blocks and export, pilot aggregation, browser replay check, single-file download and a separate offline install scope. Sensitivity already ran with the locked study.
+Checkpoint B, core and optional tools complete. A local mobile audit reached the web budgets. The director, silent captioned film, gallery, Devpost draft, English upload notes and Korean checklist are available. Reviewed every five-second sample of the encoded MP4 plus click frames.
 
 ## In progress
-Check the final web budgets and polish the submission story, assets, docs and verification.
+Finish submission validation, numerical cross-checks and the independent reading of the rendered materials.
 
 ## Next
-Generate and watch the storyboard and all gallery captures. Conduct reviews on the rendered materials. Verify from a clean clone and publish. Do not rerun or tune the held-out study.
+Verify from a full clean clone and public CI. Publish the final repository release and check all live links, then freeze.
 
 ## Blockers
-No authentication blocker. Extension storage is deliberately confined to the popup origin. No real pilot files.
+No authentication blocker. No real pilot submissions or user narration. The coding model alias in the private request could not be verified, so the published credit uses OpenAI Codex.
 
 ## Questions for the human
 Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.

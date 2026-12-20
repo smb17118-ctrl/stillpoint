@@ -81,6 +81,7 @@ const context = {
     seconds: 135,
     thumbnail: [1280, 720],
     gallery: [1500, 1000],
+    gif: {width:810,height:540,fps:15,seconds:4},
     maxGif: 5000000,
   },
   eventWeight: { innovation: 25, technical: 25, functionality: 20, presentation: 10, duplicate: 20 },

@@ -46,3 +46,26 @@ const offline = (variant) =>
     .replace("</body>", () => `<script>${js}</script></body>`);
 writeFileSync("dist/legato-pointer-offline.html", offline("file"));
 installable(offline("install"));
+
+const director = "apps/web/director/",
+  preview = "dist/director/";
+mkdirSync(preview, { recursive: true });
+writeFileSync(
+  preview + "index.html",
+  readFileSync(director + "index.html", "utf8").replaceAll("@NAME@", project.name),
+);
+copyFileSync(director + "review.css", preview + "review.css");
+for (const name of ["calibration", "pointing", "test-card", "extension", "popup"])
+  copyFileSync(director + "captures/" + name + ".png", preview + name + ".png");
+await build({
+  entryPoints: [director + "index.ts"],
+  outfile: preview + "director.js",
+  target: "es2022",
+  format: "iife",
+  platform: "browser",
+  bundle: true,
+  minify: true,
+  charset: "utf8",
+  plugins: [packed],
+  legalComments: "none",
+});

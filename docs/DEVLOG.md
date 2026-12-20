@@ -35,3 +35,6 @@ A regression test caught an offline reload failure on the #offline fragment. Nor
 
 ## December 19 · First-paint performance
 The initial local mobile audit showed a serious performance gap even though the accessibility checks passed. Pre-rendered the HTML using the same templates, enabled gzip on the local static server and packed each learned float at the runtime's original Float32 precision with a value-by-value build assertion. A Chromium trace then isolated a long first canvas command on the laptop. Moving the stage overlay to SVG removed that initialization cost. The live spectrum and personal test retain on-demand canvas rendering. Pack only the intent model in the extension.
+
+## December 19 · Packaging a demonstrable claim
+Built a deterministic director surface using the app's replay, inference and decision functions. The opening hand and click timings were explicitly staged to show two misses and an adjacent Cancel, then a direct successful Confirm on the same movement. No alternative run of the study was used. The Chrome view is from the public site, paired with its real popup. Wrote a timed English caption file, read-aloud script, upload copy and a Korean handoff. Initial visual inspection found a clipped pointer and a dense trail crossing the button label. Gave the marker more space and reduced older trail opacity.

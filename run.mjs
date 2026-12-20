@@ -55,8 +55,9 @@ const tasks = {
   },
   start: () => script("server.mjs"),
   measure: () => script("measure.ts"),
-  images: () => script("media.ts", "images"),
-  video: () => script("media.ts", "video"),
+  capture: () => {script("build.mjs");script("capture.ts", ...process.argv.slice(3));},
+  images: () => {script("build.mjs");script("media.ts", "images");},
+  video: () => {script("build.mjs");script("media.ts", "video");},
   pilot: () => {
     node("submission/pilot/aggregate.mjs");
     script("publish.ts");

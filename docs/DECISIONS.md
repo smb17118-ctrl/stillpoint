@@ -35,3 +35,6 @@ A single-file copy with CSP hashes works without a server. Keep the optional ins
 
 ## Browser bundle
 Generate the same readable HTML for ordinary, installed and file-based use. Keep motion inference in a single local script on the main site. Pack weights as little-endian Float32 after checking each element against the runtime conversion. Distribution size and original exported JSON size answer different questions. Local Lighthouse results use its standard mobile emulation over a compressed sub-path and are a lab reading on this machine, never a universal performance claim.
+
+## Film and evidence
+Show the engineered miss sequence as an explicitly scripted Severe replay, distinct from the Moderate estimate. It uses the real public trace with a fixed display rotation. Treat the consent-free automated pointing example solely as UI illustration. The film has embedded English captions and no synthetic speaker. A private author-provided audio file can be mixed locally. Include the exact AI assistance disclosure and both data citations in the package.

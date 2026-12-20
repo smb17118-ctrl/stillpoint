@@ -4,7 +4,9 @@ On-device AI designed to steady a shaking cursor while keeping the click in your
 
 [Try the live demo](https://smb17118-ctrl.github.io/stillpoint/) · [Read the pre-registration](https://github.com/smb17118-ctrl/stillpoint/commit/d57fb5d5df43f33a3632337a0c73f7cfdf990562) · [Inspect participant results](results/participants.json)
 
-Development build. The interactive demo and pre-registered benchmark are available now.
+[![Animated comparison of the same pen motion with and without assistance](submission/images/thumbnail.gif)](https://smb17118-ctrl.github.io/stillpoint/)
+
+[Watch the film](https://smb17118-ctrl.github.io/stillpoint/director/) · [MP4](https://github.com/smb17118-ctrl/stillpoint/releases/latest/download/legato-pointer.mp4) · [Downloads](https://github.com/smb17118-ctrl/stillpoint/releases/latest) · [Extension guide](apps/extension/README.md) · [Benchmark](packages/core/README.md)
 
 ## A 60-second guide
 
@@ -64,6 +66,15 @@ The final command writes an independent comparison to work/reproduction/. A fast
 ## How it works
 
 A causal temporal network uses recent pointer increments to estimate a displacement. A shared scoring network ranks nearby controls and includes a “none” outcome. Handwritten rules protect direct hits, limit slip and block risky destinations. All computation uses typed arrays in the browser. The serialized weights occupy 266.8 kB. 0.205 ms per tick in Chromium on a 13th Gen Intel(R) Core(TM) i5-1334U, median of batch means for both networks and up to 8 candidates. This excludes rendering. The filter's median lag on clean sweeps is 33 ms.
+
+## Use and inspect
+
+- Try the [private timed comparison](https://smb17118-ctrl.github.io/stillpoint/#measure) with or without replay. Its JSON export contains only the schema version, replay, timing, order and counts. A separate [optional pilot protocol](submission/pilot/README.md) explains consent and paired collection.
+- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on a chosen tab. It leaves the native pointer in place. Avoid sensitive actions. The web demo and the popup each have their own optional local calibration.
+- [Open an offline HTML file](https://smb17118-ctrl.github.io/stillpoint/legato-pointer-offline.html) or [open the separate install page](https://smb17118-ctrl.github.io/stillpoint/install/#offline) to cache the app. The main page never registers a worker. A host site can still observe its own clicks.
+- [Build and audit the film](docs/MEDIA.md). It uses a deliberately staged reach. The timed-test image has automated input. Neither is human evidence.
+
+The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored 100, accessibility 100 and the initial script was 78.5 kB gzipped. Browser tests report 0 subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
 
 ## Data, limits and authorship
 

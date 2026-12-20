@@ -109,6 +109,12 @@
       1500,
       1000
     ],
+    "gif": {
+      "width": 810,
+      "height": 540,
+      "fps": 15,
+      "seconds": 4
+    },
     "maxGif": 5000000
   },
   "eventWeight": {

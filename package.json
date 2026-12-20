@@ -21,6 +21,7 @@
     "lint": "node run.mjs lint",
     "typecheck": "node run.mjs typecheck",
     "start": "node run.mjs start",
+    "capture": "node run.mjs capture",
     "images": "node run.mjs images",
     "measure": "node run.mjs measure",
     "pilot": "node run.mjs pilot",

@@ -1,4 +1,6 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {fields} from "./submission.ts";
+import site from "../results/site.json" with {type:"json"};
 import conf from "../results/protocol.json" with { type: "json" };
 import run from "../results/test_runs.json" with { type: "json" };
 import {
@@ -48,7 +50,7 @@ const dev = finalMode
   ? ""
   : `\nDevelopment build. The interactive demo and pre-registered benchmark are available now.\n`;
 const links = finalMode
-  ? `[Demo film](${video}) · [Downloads](${release}) · [Extension guide](apps/extension/README.md) · [Benchmark](packages/core/README.md)`
+  ? `[Watch the film](${url}director/) · [MP4](${video}) · [Downloads](${release}) · [Extension guide](apps/extension/README.md) · [Benchmark](packages/core/README.md)`
   : "";
 const gif = finalMode
   ? "[![Animated comparison of the same pen motion with and without assistance](submission/images/thumbnail.gif)](" +
@@ -97,7 +99,7 @@ ${pilot}
 
 ## Run locally
 
-Use Node ${process.versions.node.split(".")[0]} with npm. A full Git clone is needed to verify chronology. These commands use the checked-in model and results. They do not need Python.
+Use ${c.example[0]} with npm. A full Git clone is needed to verify chronology. These commands use the checked-in model and results. They do not need Python.
 
 ~~~sh
 git clone ${repo}.git
@@ -123,6 +125,15 @@ The final command writes an independent comparison to work/reproduction/. A fast
 
 A causal temporal network uses recent pointer increments to estimate a displacement. A shared scoring network ranks nearby controls and includes a “none” outcome. Handwritten rules protect direct hits, limit slip and block risky destinations. All computation uses typed arrays in the browser. The serialized weights occupy ${kb} kB. ${speed}
 
+## Use and inspect
+
+- Try the [private timed comparison](${url}#measure) with or without replay. Its JSON export contains only the schema version, replay, timing, order and counts. A separate [optional pilot protocol](submission/pilot/README.md) explains consent and paired collection.
+- The [Chrome extension](apps/extension/README.md) offers hints and conservative click help on a chosen tab. It leaves the native pointer in place. Avoid sensitive actions. The web demo and the popup each have their own optional local calibration.
+- [Open an offline HTML file](${url}legato-pointer-offline.html) or [open the separate install page](${url}install/#offline) to cache the app. The main page never registers a worker. A host site can still observe its own clicks.
+- [Build and audit the film](docs/MEDIA.md). It uses a deliberately staged reach. The timed-test image has automated input. Neither is human evidence.
+
+The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored ${site.performance}, accessibility ${site.accessibility} and the initial script was ${f(site.jsGzipBytes/1000)} kB gzipped. Browser tests report ${site.axe[0].later} subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
+
 ## Data, limits and authorship
 
 This is an educational assistive software prototype. It is not a medical device, has no clinical validation and does not diagnose or measure disease. Simulation is not lived experience. A small tablet dataset, amplified replay, synthetic clicks and a simplified controller limit generalization. Next is participatory testing with people who have tremor. No personal motion is uploaded by the demo. The static host receives the initial request.
@@ -132,6 +143,7 @@ This is an educational assistive software prototype. It is not a medical device,
 ${disclosure} [Contribution checklist](docs/AI_DISCLOSURE.md) · [Development log](docs/DEVLOG.md)
 `;
 put("README.md", readme.replace(/\n{3,}/g, "\n\n"));
+put("submission/devpost.md",fields(pilot));
 
 fill(
   "DATA",

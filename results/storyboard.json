@@ -1,0 +1,308 @@
+{
+  "purpose": "Scripted illustration, never evidence or a patient trial. All click decisions computed from the same staged reach.",
+  "source": "results/replay.json",
+  "level": "Severe",
+  "orientation": 0.3,
+  "press": [
+    149,
+    332,
+    400
+  ],
+  "hold": 2,
+  "seconds": 10,
+  "rate": 60,
+  "attempts": [
+    {
+      "i": 149,
+      "raw": {
+        "press": {
+          "x": 254.31576162019127,
+          "y": 233.7644349626506
+        },
+        "release": {
+          "x": 277.8029961773238,
+          "y": 246.65316901158408
+        },
+        "selected": "empty",
+        "rescued": false,
+        "halo": "confirm"
+      },
+      "assisted": {
+        "press": {
+          "x": 307.8686869684731,
+          "y": 253.9105838827098
+        },
+        "release": {
+          "x": 308.33555199588153,
+          "y": 254.16579661320762
+        },
+        "selected": "confirm",
+        "rescued": false,
+        "halo": "confirm"
+      }
+    },
+    {
+      "i": 332,
+      "raw": {
+        "press": {
+          "x": 274.48323126163893,
+          "y": 231.8434768067774
+        },
+        "release": {
+          "x": 297.4887916410467,
+          "y": 246.38418952658435
+        },
+        "selected": "empty",
+        "rescued": false,
+        "halo": "none"
+      },
+      "assisted": {
+        "press": {
+          "x": 307.85272760715895,
+          "y": 253.3487611161646
+        },
+        "release": {
+          "x": 308.23183077221125,
+          "y": 254.03912512495776
+        },
+        "selected": "confirm",
+        "rescued": false,
+        "halo": "confirm"
+      }
+    },
+    {
+      "i": 400,
+      "raw": {
+        "press": {
+          "x": 233.1693023388407,
+          "y": 260.75829320167986
+        },
+        "release": {
+          "x": 254.12085438405376,
+          "y": 258.51295687732073
+        },
+        "selected": "cancel",
+        "rescued": false,
+        "halo": "confirm"
+      },
+      "assisted": {
+        "press": {
+          "x": 296.0492797157757,
+          "y": 272.6792178753848
+        },
+        "release": {
+          "x": 299.4325008455406,
+          "y": 273.03854386237236
+        },
+        "selected": "confirm",
+        "rescued": false,
+        "halo": "confirm"
+      }
+    }
+  ],
+  "cues": [
+    {
+      "at": 0,
+      "until": 4,
+      "lines": [
+        "This mouse cursor replays tremor-band motion",
+        "from a real pen recording."
+      ]
+    },
+    {
+      "at": 4,
+      "until": 8,
+      "lines": [
+        "The aim is “Confirm refill.”",
+        "Watch the two misses."
+      ]
+    },
+    {
+      "at": 8,
+      "until": 10,
+      "lines": [
+        "The next click lands on Cancel."
+      ]
+    },
+    {
+      "at": 10,
+      "until": 16,
+      "lines": [
+        "Essential tremor estimates vary",
+        "between studies."
+      ]
+    },
+    {
+      "at": 16,
+      "until": 22,
+      "lines": [
+        "WCAG calls for a 24 by 24 CSS pixel target,",
+        "with exceptions."
+      ]
+    },
+    {
+      "at": 22,
+      "until": 28,
+      "lines": [
+        "Turn on Legato Pointer.",
+        "Same recording. Same task."
+      ]
+    },
+    {
+      "at": 28,
+      "until": 34,
+      "lines": [
+        "The solid blue path follows the correction.",
+        "The halo shows a likely target."
+      ]
+    },
+    {
+      "at": 34,
+      "until": 39,
+      "lines": [
+        "Confirm still requires a direct hit.",
+        "This click lands inside."
+      ]
+    },
+    {
+      "at": 39,
+      "until": 45,
+      "lines": [
+        "The same scripted movement drives both sides.",
+        "This is a replay."
+      ]
+    },
+    {
+      "at": 45,
+      "until": 50,
+      "lines": [
+        "A small neural network estimates",
+        "the shake in recent movement."
+      ]
+    },
+    {
+      "at": 50,
+      "until": 55,
+      "lines": [
+        "Both networks took 0.205 milliseconds",
+        "per tick on the test laptop."
+      ]
+    },
+    {
+      "at": 55,
+      "until": 61,
+      "lines": [
+        "The shaded band loses power.",
+        "Some intentional detail can be lost too."
+      ]
+    },
+    {
+      "at": 61,
+      "until": 66,
+      "lines": [
+        "A second network scores nearby controls.",
+        "It can also suggest none."
+      ]
+    },
+    {
+      "at": 66,
+      "until": 70,
+      "lines": [
+        "Only a click on empty space can be rescued.",
+        "A direct hit keeps its destination."
+      ]
+    },
+    {
+      "at": 70,
+      "until": 76,
+      "lines": [
+        "We simulated pointing with recorded motion",
+        "from 15 held-out participants."
+      ]
+    },
+    {
+      "at": 76,
+      "until": 82,
+      "lines": [
+        "At Moderate, simulated misses fell",
+        "from 73.1% to 1.3%."
+      ]
+    },
+    {
+      "at": 82,
+      "until": 89,
+      "lines": [
+        "The learned stabilizer alone beat the best",
+        "classical filter within our lag budget."
+      ]
+    },
+    {
+      "at": 89,
+      "until": 95,
+      "lines": [
+        "The protocol came first. Reproduce the study",
+        "or try the demo without sending motion data."
+      ]
+    },
+    {
+      "at": 95,
+      "until": 101,
+      "lines": [
+        "On a real page, enable the Chrome helper",
+        "for one tab. The native pointer stays put."
+      ]
+    },
+    {
+      "at": 101,
+      "until": 107,
+      "lines": [
+        "An optional calibration suggests settings",
+        "you can save or delete."
+      ]
+    },
+    {
+      "at": 107,
+      "until": 111,
+      "lines": [
+        "Try a minute with and without assistance."
+      ]
+    },
+    {
+      "at": 111,
+      "until": 115,
+      "lines": [
+        "These example scores use automated input."
+      ]
+    },
+    {
+      "at": 115,
+      "until": 120,
+      "lines": [
+        "This is an assistive prototype.",
+        "It is not a medical device."
+      ]
+    },
+    {
+      "at": 120,
+      "until": 124,
+      "lines": [
+        "A simulation cannot capture lived experience."
+      ]
+    },
+    {
+      "at": 124,
+      "until": 129,
+      "lines": [
+        "Next, design and test alongside",
+        "people who have tremor."
+      ]
+    },
+    {
+      "at": 129,
+      "until": 135,
+      "lines": [
+        "Try the demo and inspect the evidence."
+      ]
+    }
+  ]
+}
