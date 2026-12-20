@@ -1,7 +1,11 @@
-import project from "../../project.json" with { type: "json" };
+import grid from '../../results/classical.json' with {type:'json'};
+import {el,percent,protocol,repo,tag} from './ui.ts';
+import {shell} from './shell.ts';
+import {stage} from './stage.ts';
 
-document.querySelector("#app")!.innerHTML =
-  `<main><strong>AI for Accessibility · Development preview</strong><h1>${project.name}</h1><p>On-device cursor assistance for people with hand tremor.</p><section><h2>Try the sample target</h2><button id="target">Confirm refill</button><p role="status">Fictional form. No order will be placed. The assistance demo is in development.</p></section><p>An educational prototype. No clinical claims. Built with substantial generative AI assistance.</p><a href="https://github.com/${project.user}/${project.slug}">Source and development log</a></main>`;
-document.querySelector("#target")!.addEventListener("click", () => {
-  document.querySelector('[role="status"]')!.textContent = "Target reached. Nothing was submitted.";
-});
+el('app').innerHTML=shell(`<section class="section two" id="evidence"><div>${tag('Validation preview')}<h2>Test the method.</h2>
+<p>The controller responds to the cursor it sees. These are simulation results on validation files at Moderate, before adding a click guard or learned intent. Final held-out testing is pending.</p>
+<a href="${repo}/commit/${protocol.prereg}">Read the pre-registered protocol</a></div>
+<div class="panel"><h3>Missed clicks · validation</h3>${grid.families.map(row=>`<p>${row.method} · ${percent(row.miss)} · ${row.lag} ms lag</p>`).join('')}</div></section>
+<section class="section two"><div><h2>Limits and privacy</h2><p>An educational assistive software prototype. This is not a medical device. It does not measure or diagnose disease. A simulated pointer cannot predict an individual’s experience. This page processes motion locally.</p></div><div><h3>Credits</h3><p>Motion from <a href="https://archive.ics.uci.edu/dataset/395">UCI</a>, filtered and scaled under CC BY 4.0. See <a href="${repo}/blob/main/THIRD_PARTY_NOTICES.md">attribution and both papers</a>. Claude assisted with planning. OpenAI Codex built this preview under the author’s direction. No LLM runs here.</p></div></section>`,'Try cursor assistance for people with hand tremor. This preview uses a classical filter.','');
+stage();

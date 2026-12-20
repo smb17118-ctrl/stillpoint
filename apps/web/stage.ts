@@ -1,0 +1,202 @@
+import {pt,type Point,rect,type Target,limit,RATE,norm} from '../../packages/core/math.ts';
+import {replay,type Level} from '../../packages/core/motion.ts';
+import recording from '../../results/replay.json' with {type:'json'};
+import {choose,el,icon,onChoice,set} from './ui.ts';
+import {cursor,line,halo,plot,surface} from './draw.ts';
+import {engine,intent,methodText,policyText,resolve} from './engine.ts';
+
+export const keys=['remind','hours','details','close','cancel','confirm'];
+export function targets(field:HTMLElement){
+ const r=field.getBoundingClientRect();
+ return keys.map(id=>{
+  const b=el(id).querySelector('span')!.getBoundingClientRect();
+  return rect(id,el(id).textContent||'Close',b.left+b.width/2-r.left,b.top+b.height/2-r.top,b.width,b.height,['cancel','confirm','close'].includes(id));
+ });
+}
+export function shake(time:number,level:Level){
+ const d=replay(recording,time,level);
+ const rad=Math.PI* .36;
+ return pt(Math.cos(rad)*d.x-Math.sin(rad)*d.y,Math.sin(rad)*d.x+Math.cos(rad)*d.y);
+}
+export function tween(a:Point,b:Point,t:number){
+ const s=limit(t,0,1),u=s*s*s*(10+s*(-15+6*s));
+ return pt(a.x+(b.x-a.x)*u,a.y+(b.y-a.y)*u);
+}
+export function stage(){
+ const field=el('field'),form=el('form'),drawing=el<HTMLCanvasElement>('drawing'),slider=el<HTMLInputElement>('strength');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+ el('touchNote').hidden=!touch;
+ el('method').innerHTML=methodText;
+ el('policy').innerHTML=policyText;
+ let mode:'auto'|'paused'|'manual'=reduced.matches?'paused':'auto';
+ let on=false,level:Level='Moderate',trails='Both',strength=1;
+ let tick=0,last=0,remaining=0,start=0,hits=0,misses=0,confirmed=false,inside=false;
+ let user=pt(),raw:Point[]=[],steady:Point[]=[],buttons:Target[]=[];
+ let flash:{p:Point;frame:number;good:boolean}|undefined;
+ let press:{p:Point;path:Point[]}|undefined;
+ let hand=engine(strength)(),active=false,visible=true;
+ const play=el('playback');
+ const detail='Your next pickup is ready to schedule.';
+ const current=()=>on?steady:raw;
+ const point=()=>current().at(-1)??user;
+ function resize(){
+  form.style.setProperty('--formScale',String(Math.min(1,(field.clientWidth-20)/424)));
+  buttons=targets(field);
+  render();
+  plot(raw,steady);
+ }
+ function counters(){
+  set('hits',hits);set('misses',misses);
+  set('elapsed',`${((tick-start)/RATE).toFixed(1)} s`);
+ }
+ function labels(){
+  const autoplay=mode==='auto';
+  play.innerHTML=autoplay?`${icon('pause',15)} Pause`:`${icon('play',15)} ${mode==='paused'?'Play':'Replay'}`;
+  el('mode').classList.toggle('manual',mode==='manual');
+  set('modeText',mode==='manual'?'Your turn':autoplay?`Demo · ${on?'Assisted':'Unassisted'}`:'Demo paused');
+  set('handoff',touch?'Recorded motion replay':mode==='manual'?'Click with the cursor shown':'Move into the form to take over');
+  choose('assist',on?'On':'Off');choose('level',level);choose('trails',trails);
+  slider.value=String(Math.round(strength*100));
+  set('strengthLabel',`${slider.value}%`);
+ }
+ function clearMotion(){
+   press=undefined;raw=[];steady=[];hand=engine(strength)();flash=undefined;
+ }
+ function fresh(keepScore=false){
+  clearMotion();tick=0;start=0;remaining=0;confirmed=false;
+  if(!keepScore){hits=0;misses=0}
+  el('remind').setAttribute('aria-pressed','false');
+  set('detail',detail);set('feedback','');counters();labels();
+ }
+ function manual(){
+   if(mode!=='manual'){mode='manual';on=false;fresh()}
+ }
+ function activate(id?:string,redirected=false){
+   const good=!!id;
+   if(id)hits++;else misses++;
+   const label=buttons.find(t=>t.id===id)?.label.trim();
+   set('feedback',good?`${redirected?'Rescued':'Hit'} · ${label}`:'Miss · Try again');
+   if(id==='remind')el('remind').setAttribute('aria-pressed',String(el('remind').getAttribute('aria-pressed')!=='true'));
+   if(id==='hours')set('detail','Demo pickup desk · Weekdays only');
+   if(id==='details')set('detail','A practice form. No information is submitted.');
+   if(id==='cancel'||id==='close'){set('detail','Demo reset. Try the blue button.');el('remind').setAttribute('aria-pressed','false')}
+   if(id==='confirm'){confirmed=true;set('detail','Practice complete. No refill was ordered.')}
+   flash={p:point(),frame:tick,good};
+   counters();render();
+ }
+ function down(){
+   if(confirmed){confirmed=false;start=tick;set('detail',detail)}
+   press={p:point(),path:current().slice(-60)};
+ }
+ function up(){
+  if(!press)return;
+  const d=resolve(press.p,point(),buttons,press.path,on);
+  press=undefined;activate(d.selected,d.rescued);
+ }
+ function render(){
+  const {c}=surface(drawing);
+  if(!raw.length||(!inside&&mode==='manual'&&!press))return;
+  const p=point();
+  if(on)halo(c,p,intent(steady,buttons));
+  if(trails!=='Stabilized')line(c,raw.slice(-86),true);
+  if(trails!=='Raw')line(c,steady.slice(-86),false);
+  if(flash&&tick-flash.frame<24){
+   const r=(tick-flash.frame)/24;
+   c.save();c.beginPath();c.arc(flash.p.x,flash.p.y,9+24*r,0,Math.PI*2);
+   c.globalAlpha=1-r;c.lineWidth=3;c.strokeStyle=flash.good?'#145bc7':'#b04000';c.stroke();c.restore();
+  }
+  cursor(c,p,on?'#064c9f':'#18283d',.91);
+ }
+ function sample(){
+  const auto=mode!=='manual';
+  const check=buttons[0],submit=buttons[5];
+  const time=tick/RATE;
+  if(auto){
+    const origin=pt(check.x-85,check.y-82);
+    const aim=pt(submit.x-21,submit.y-7);
+    user=time<1.65?tween(origin,check,(time-.05)/.96):tween(check,aim,(time-1.65)/1.14);
+  }
+  const d=shake(time,level);
+  const p=pt(user.x+d.x,user.y+d.y);
+  raw.push(p);steady.push(hand(p));
+  if(raw.length>180){raw.shift();steady.shift()}
+  if(auto){
+   if(tick===70||tick===190)down();
+   if(tick===73||tick===193)up();
+  }
+  tick++;
+  if(tick%6===0&&!confirmed)counters();
+  if(tick%12===0)plot(raw,steady);
+  if(auto&&tick>=250){on=!on;fresh()}
+ }
+ function frame(ms:number){
+  if(!last)last=ms;
+  if(visible&&(mode==='auto'||(mode==='manual'&&inside))){
+   remaining+=Math.min(100,ms-last);
+   let changed=false;
+   while(remaining>=1000/RATE){remaining-=1000/RATE;sample();changed=true}
+   if(changed)render();
+  }
+  last=ms;requestAnimationFrame(frame);
+ }
+ function pointer(e:PointerEvent){
+   const b=field.getBoundingClientRect();user=pt(e.clientX-b.left,e.clientY-b.top);
+ }
+ function take(e:PointerEvent){
+  if(e.pointerType==='touch')return;
+  const lastUser=user;pointer(e);const moving=norm(lastUser,user)>0;
+  if(!moving&&mode!=='manual'&&e.type!=='pointerdown')return;
+  manual();
+  if(!inside){
+    inside=true;field.classList.add('active');clearMotion();sample();render();
+  }
+ }
+ function leave(){
+   inside=false;press=undefined;active=false;field.classList.remove('active');render();
+ }
+ field.addEventListener('pointermove',take);
+ field.addEventListener('pointerleave',leave);
+ field.addEventListener('pointercancel',leave);
+ field.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.pointerType==='touch')return;
+  take(e);e.preventDefault();
+  if(!on&&level==='Off')raw[raw.length-1]=user;
+  down();active=true;
+ });
+ field.addEventListener('pointerup',e=>{
+  if(e.button!==0||!active||e.pointerType==='touch')return;
+  pointer(e);
+  if(!on&&level==='Off')raw[raw.length-1]=user;
+  up();active=false;
+ });
+ for(const id of keys)el(id).addEventListener('click',e=>{
+   e.preventDefault();if(e.detail!==0)return;
+   manual();activate(id);
+ });
+ onChoice('level',v=>{manual();level=v as Level;clearMotion();labels();set('feedback',level==='Off'?'Using your motion':'Replay ready')});
+ onChoice('assist',v=>{manual();on=v==='On';clearMotion();labels();set('feedback',on?'Assistance on':'Assistance off')});
+ onChoice('trails',v=>{trails=v;labels();render()});
+ slider.oninput=()=>{const value=Number(slider.value);manual();strength=value/100;on=strength>0;clearMotion();labels()};
+ el('reset').onclick=()=>{mode='manual';on=false;level='Moderate';trails='Both';strength=1;fresh();render();plot(raw,steady)};
+ play.onclick=()=>{
+   if(mode==='auto')mode='paused';
+   else if(mode==='paused')mode='auto';
+   else{mode='auto';level='Moderate';trails='Both';on=false;strength=1;fresh()}
+   labels();render();
+ };
+ reduced.onchange=()=>{if(reduced.matches&&mode==='auto'){mode='paused';labels()}};
+ const watch=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});
+ watch.observe(el('drawing'));
+ new ResizeObserver(resize).observe(field);
+ new ResizeObserver(()=>plot(raw,steady)).observe(el('spectrum'));
+ resize();fresh();sample();render();
+ requestAnimationFrame(frame);
+ let count=0;
+ const loadComplete=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+ new PerformanceObserver(list=>{
+  for(const entry of list.getEntries())if(loadComplete.loadEventEnd&&entry.startTime>=loadComplete.loadEventEnd&&/^https?:/.test(entry.name))count++;
+  set('requests',count);
+ }).observe({type:'resource'});
+ return {get level(){return level},get strength(){return strength},apply(v:number){manual();strength=v;on=true;fresh();render()}};
+}

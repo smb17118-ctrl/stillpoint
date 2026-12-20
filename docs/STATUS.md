@@ -1,13 +1,13 @@
 # Status
 
 ## Done
-M0 online. M1 complete. Data audit and fixed split, controller freeze 2cf31c4, protocol d57fb5d already public. Validation selected One Euro at the lag cap. No test outcomes computed.
+M0–M2 local. Early interactive app built and smoke tested on Windows with a validation-selected classical filter. Real replay held out by participant. Protocol d57fb5d was pushed before scoring. Pilot data absent.
 
 ## In progress
-M2. Interactive held-out replay in the browser with the classical selection and a draft submission.
+Publishing checkpoint A. M3 will train on training IDs only and select on validation.
 
 ## Next
-Smoke test and deploy the first stage. Request human feedback. Then train and lock both models.
+Start model training, verify numerical parity, then run one pre-registered test pass after locking selection.
 
 ## Blockers
 None.
