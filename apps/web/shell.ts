@@ -1,6 +1,8 @@
+import context from "../../results/context.json" with { type: "json" };
 import { brand, icon, legend, project, repo, segmented, tag } from "./ui.ts";
 
 export function shell(below: string, intro: string, nav: string) {
+  const { guide, low, high } = context.ui;
   return `<a class="skip" href="#controls">Skip to demo controls</a>
  <header><div class="wrap nav"><a href="#top" class="brand">${brand()}${project.name}</a>
  <nav aria-label="Main"><a href="#how">How it works</a><a href="#evidence">Evidence</a>${nav}<a class="source" href="${repo}">Source ${icon("external", 17)}</a></nav></div></header>
@@ -8,8 +10,9 @@ export function shell(below: string, intro: string, nav: string) {
  <div class="intro"><div><h1>Steady the cursor<span>.</span> Keep control<span>.</span></h1>
  <p>${intro}</p></div>
  <span class="local">${icon("shield")}Runs on your device</span></div>
- <div class="guide" aria-label="Try the demo">
- <span><b>1</b>Choose a tremor level</span><span><b>2</b>Try “Confirm refill”</span><span><b>3</b>Turn on ${project.name}</span></div>
+ <p id="touchNote" hidden>Watch the replay or adjust the controls below. The interactive form needs a mouse or trackpad.</p>
+ <div class="guide" id="guide" aria-label="Try the demo">
+ <span><b>${guide[0]}</b>Choose a tremor level</span><span><b>${guide[1]}</b>Try “Confirm refill”</span><span><b>${guide[2]}</b>Turn on ${project.name}</span></div>
  <section class="lab" aria-label="Interactive cursor demonstration">
  <div class="desk">
  <div class="player"><span id="mode"><i></i><span id="modeText">Playing demo</span></span>
@@ -40,17 +43,16 @@ export function shell(below: string, intro: string, nav: string) {
  <div class="controlTitle"><h2>Demo controls</h2><button id="reset" aria-label="Reset demo">${icon("reset", 17)}Reset</button></div>
  <div class="control"><h3>Tremor replay</h3>${segmented("level", "Tremor replay", ["Off", "Mild", "Moderate", "Severe"], "Moderate")}</div>
  <div class="control"><h3>${project.name}</h3>${segmented("assist", "Cursor assistance", ["Off", "On"], "Off")}</div>
- <div class="control slider"><label for="strength">Strength</label><output for="strength" id="strengthLabel">100%</output><input type="range" min="0" max="100" value="100" id="strength"></div>
+ <div class="control slider"><label for="strength">Strength</label><output for="strength" id="strengthLabel">${high}%</output><input type="range" min="${low}" max="${high}" value="${high}" id="strength"></div>
  <div class="control"><h3>Trails</h3>${segmented("trails", "Trails", ["Raw", "Stabilized", "Both"], "Both")}</div>
  </div>
  <div class="readouts" aria-label="Live counters">
- <span>${icon("target")}Targets hit <b id="hits">0</b></span>
- <span>${icon("miss")}Clicks missed <b id="misses">0</b></span>
- <span>${icon("time")}Task time <b id="elapsed">0.0 s</b></span>
- <span>${icon("lock")}Network requests since load <b id="requests">0</b></span>
+ <span>${icon("target")}Targets hit <b id="hits">${low}</b></span>
+ <span>${icon("miss")}Clicks missed <b id="misses">${low}</b></span>
+ <span>${icon("time")}Task time <b id="elapsed">${low.toFixed(1)} s</b></span>
+ <span>${icon("lock")}Network requests since load <b id="requests">${low}</b></span>
  </div></section>
- <p class="caption">${icon("info", 17)}<span>Fictional form. Tremor replays a UCI pen recording from a participant with Parkinson’s disease, filtered, rotated and scaled by level (CC BY 4.0). Simulation is not lived experience.</span></p>
- <p id="touchNote" hidden>Watch the replay here. The interactive demo needs a mouse or trackpad.</p>
+ <p class="caption">${icon("info", 17)}<span>Fictional form. Tremor replays a UCI pen recording from a participant with Parkinson’s disease, filtered, rotated and scaled by level (${context.data.license}). Simulation is not lived experience.</span></p>
  <section id="how" class="section two"><div>${tag("How it works")}<h2>Separate the shake<br>from the reach.</h2>
  <ol class="plainSteps"><li><strong>Read motion.</strong> Only the recent path is needed. Turn replay off to use your own movement.</li>
  <li id="method"></li><li id="policy"></li></ol></div>

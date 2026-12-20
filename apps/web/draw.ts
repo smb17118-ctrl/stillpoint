@@ -1,5 +1,6 @@
 import { type Point, pt, type Target } from "../../packages/core/math.ts";
 import { spectrum } from "../../packages/core/signal.ts";
+import context from "../../results/context.json" with { type: "json" };
 import { el, set } from "./ui.ts";
 
 export const vermilion = "#D55E00",
@@ -82,30 +83,37 @@ export function plot(raw: Point[], smooth: Point[]) {
     end = w - 14,
     top = 30,
     bottom = h - 29;
-  const px = (hz: number) => start + ((end - start) * hz) / 15;
+  const {
+    band: [lo, hi],
+    maxHz,
+    hzStep,
+    powerTicks,
+  } = context.ui;
+  const intervals = powerTicks.length - 1;
+  const px = (hz: number) => start + ((end - start) * hz) / maxHz;
   const max = Math.max(0.001, ...a.map((v) => v.power), ...b.map((v) => v.power));
   const py = (power: number) =>
     bottom - (bottom - top) * Math.max(0, 1 + Math.log10(Math.max(0.0001, power / max)) / 4);
   c.fillStyle = "#eaf3ff";
-  c.fillRect(px(3), top, px(12) - px(3), bottom - top);
+  c.fillRect(px(lo), top, px(hi) - px(lo), bottom - top);
   c.font = "12px system-ui";
   c.textAlign = "center";
   c.fillStyle = "#315786";
-  c.fillText("3–12 Hz analysis band", px(7.5), 18);
+  c.fillText(`${lo}–${hi} Hz analysis band`, px((lo + hi) / 2), 18);
   c.strokeStyle = "#dce5ef";
   c.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const y = top + ((bottom - top) * i) / 4;
+  for (let i = 0; i <= intervals; i++) {
+    const y = top + ((bottom - top) * i) / intervals;
     c.beginPath();
     c.moveTo(start, y);
     c.lineTo(end, y);
     c.stroke();
     c.fillStyle = "#465c76";
     c.textAlign = "right";
-    c.fillText(i ? String(-10 * i) : "dB", start - 6, y + 4);
+    c.fillText(i ? String(powerTicks[i]) : "dB", start - 6, y + 4);
   }
   c.textAlign = "center";
-  for (let i = 0; i <= 15; i += 3) c.fillText(String(i), px(i), h - 8);
+  for (let i = 0; i <= maxHz; i += hzStep) c.fillText(String(i), px(i), h - 8);
   for (const [i, list] of [a, b].entries())
     line(
       c,

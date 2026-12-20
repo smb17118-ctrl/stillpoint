@@ -74,7 +74,7 @@ A causal temporal network uses recent pointer increments to estimate a displacem
 - [Open an offline HTML file](https://smb17118-ctrl.github.io/stillpoint/legato-pointer-offline.html) or [open the separate install page](https://smb17118-ctrl.github.io/stillpoint/install/#offline) to cache the app. The main page never registers a worker. A host site can still observe its own clicks.
 - [Build and audit the film](docs/MEDIA.md). It uses a deliberately staged reach. The timed-test image has automated input. Neither is human evidence.
 
-The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored 100, accessibility 100 and the initial script was 78.5 kB gzipped. Browser tests report 0 subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
+The [recorded local Lighthouse run](results/site.json) used the default mobile simulation on a gzip-served build. Performance scored 100, accessibility 100 and the initial script was 78.7 kB gzipped. Browser tests report 0 subsequent requests during the demo. Automated results do not certify accessibility. Run npm run audit to check your own machine.
 
 ## Data, limits and authorship
 

@@ -55,9 +55,18 @@ const tasks = {
   },
   start: () => script("server.mjs"),
   measure: () => script("measure.ts"),
-  capture: () => {script("build.mjs");script("capture.ts", ...process.argv.slice(3));},
-  images: () => {script("build.mjs");script("media.ts", "images");},
-  video: () => {script("build.mjs");script("media.ts", "video");},
+  capture: () => {
+    script("build.mjs");
+    script("capture.ts", ...process.argv.slice(3));
+  },
+  images: () => {
+    script("build.mjs");
+    script("media.ts", "images");
+  },
+  video: () => {
+    script("build.mjs");
+    script("media.ts", "video");
+  },
   pilot: () => {
     node("submission/pilot/aggregate.mjs");
     script("publish.ts");
@@ -65,7 +74,10 @@ const tasks = {
   docs: () => script("publish.ts"),
   "submission-check": () => script("check.ts"),
   audit: () => script("lighthouse.mjs"),
-  review: () => script("review.ts"),
+  review: () => {
+    script("build.mjs");
+    script("review.ts", ...process.argv.slice(3));
+  },
   verify() {
     for (const key of ["lint", "typecheck", "test", "eval-quick", "build", "e2e"]) run(key);
   },

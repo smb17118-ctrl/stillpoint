@@ -116,13 +116,13 @@ https://creativecommons.org/licenses/by/4.0/
 Full credits and both requested citations  
 ${repo}/blob/main/THIRD_PARTY_NOTICES.md
 
-00:00 A missed click  
-00:10 Why size matters  
-00:22 The same reach with assistance  
-00:45 How it works  
-01:10 Simulated evidence  
-01:35 Extension and private self-test  
-01:55 Limits and next steps
+${stamp(c.media.chapters[0])} A missed click  
+${stamp(c.media.chapters[1])} Why size matters  
+${stamp(c.media.chapters[2])} The same reach with assistance  
+${stamp(c.media.chapters[3])} How it works  
+${stamp(c.media.chapters[4])} Simulated evidence  
+${stamp(c.media.chapters[5])} Extension and private self-test  
+${stamp(c.media.chapters[6])} Limits and next steps
 `;
 export const captions = [
   [

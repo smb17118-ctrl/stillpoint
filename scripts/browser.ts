@@ -80,8 +80,20 @@ try {
     await page.waitForTimeout(200);
     assert.equal(t, await page.locator("#elapsed").innerText());
     const axe = await inspect(page, String(width));
-    if (mobile) assert.ok(await page.locator("#touchNote").isVisible());
-    else {
+    if (mobile) {
+      const note = await page.locator("#touchNote").boundingBox();
+      assert.ok(note && stage && note.y + note.height <= stage.y);
+      assert.equal(await page.locator("#guide").isVisible(), false);
+      await page.locator("#level [data-value=Mild]").tap();
+      await page.locator("#assist [data-value=On]").tap();
+      await page.locator("#playback").tap();
+      await page.waitForFunction(
+        () => Number.parseFloat(document.querySelector("#elapsed")!.textContent!) > 0.15,
+      );
+      assert.match(await page.locator("#modeText").innerText(), /Assisted/);
+      await page.locator("#reset").tap();
+      assert.match(await page.locator("#modeText").innerText(), /Unassisted/);
+    } else {
       await page.locator("#playback").click();
       await page.waitForTimeout(250);
       assert.notEqual(t, await page.locator("#elapsed").innerText());

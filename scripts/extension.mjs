@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 import { zipSync } from "fflate";
 import c from "../project.json" with { type: "json" };
+import context from "../results/context.json" with { type: "json" };
 import { networkPlugin } from "./packed.mjs";
 
 export function archive(entries) {
@@ -21,7 +22,10 @@ export async function extension() {
     writeFileSync(out + path, data);
   }
   for (const f of ["popup.html", "popup.css", "manifest.json"]) {
-    const data = readFileSync(root + f, "utf8").replaceAll("@NAME@", c.name);
+    const data = readFileSync(root + f, "utf8")
+      .replaceAll("@NAME@", c.name)
+      .replaceAll("@HIGH@", String(context.ui.high))
+      .replaceAll("@LOW@", String(context.ui.low));
     emit(
       f,
       Buffer.from(data + (f.endsWith("css") ? readFileSync("apps/shared/calibration.css", "utf8") : "")),

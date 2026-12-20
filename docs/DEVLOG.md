@@ -38,3 +38,9 @@ The initial local mobile audit showed a serious performance gap even though the 
 
 ## December 19 · Packaging a demonstrable claim
 Built a deterministic director surface using the app's replay, inference and decision functions. The opening hand and click timings were explicitly staged to show two misses and an adjacent Cancel, then a direct successful Confirm on the same movement. No alternative run of the study was used. The Chrome view is from the public site, paired with its real popup. Wrote a timed English caption file, read-aloud script, upload copy and a Korean handoff. Initial visual inspection found a clipped pointer and a dense trail crossing the button label. Gave the marker more space and reduced older trail opacity.
+
+## December 19 · Replaying the package
+A full second clone and the pinned UCI ZIP reproduced the data audit, source split, library inventory, protocol and stage excerpt without a tracked-file difference. The scientific test was not rerun. An isolated five-second encode with a temporary one-second silent WAV produced a padded AAC stream. The published master remains silent. A strict FFmpeg decode of the master passed.
+
+At narrow widths the mouse requirement was below the fold, and changing the replay would enter a mode that requires a mouse. Put that note above the stage on touch-only devices and let those viewers adjust the running replay, with Pause and Reset still available. Added touch regression coverage and repeated the mobile audit. The guide, spectrum axes and video chapter times now draw from the same configuration record.
+

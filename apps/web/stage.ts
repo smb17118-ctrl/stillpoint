@@ -47,6 +47,8 @@ export function stage(initialStrength = 1) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const touch = matchMedia("(hover: none) and (pointer: coarse)").matches;
   el("touchNote").hidden = !touch;
+  el("guide").hidden = touch;
+  let holdAssistance = false;
   let mode: "auto" | "paused" | "manual" = reduced.matches ? "paused" : "auto";
   let on = false,
     level: Level = "Moderate",
@@ -255,7 +257,7 @@ export function stage(initialStrength = 1) {
     if (tick % 6 === 0 && !confirmed) counters();
     if (spectrumVisible && tick % 12 === 0) plot(raw, steady);
     if (auto && tick >= 250) {
-      on = !on;
+      if (!holdAssistance) on = !on;
       fresh();
     }
   }
@@ -326,20 +328,31 @@ export function stage(initialStrength = 1) {
       manual();
       activate(id);
     });
+  // A touch-only viewer can change the replay without switching into mouse mode.
+  function updateSetting() {
+    if (touch) {
+      if (mode === "manual") mode = "paused";
+      fresh();
+      sample();
+    } else {
+      clearMotion();
+      labels();
+    }
+    render();
+  }
   onChoice("level", (v) => {
-    manual();
+    if (!touch) manual();
     level = v as Level;
-    clearMotion();
-    labels();
-    set("feedback", level === "Off" ? "Using your motion" : "Replay ready");
+    updateSetting();
+    if (!touch) set("feedback", level === "Off" ? "Using your motion" : "Replay ready");
   });
   onChoice("assist", (v) => {
-    manual();
+    if (!touch) manual();
+    holdAssistance = touch;
     on = v === "On";
     if (on && strength === 0) strength = 1;
-    clearMotion();
-    labels();
-    set("feedback", on ? "Assistance on" : "Assistance off");
+    updateSetting();
+    if (!touch) set("feedback", on ? "Assistance on" : "Assistance off");
   });
   onChoice("trails", (v) => {
     trails = v;
@@ -348,19 +361,21 @@ export function stage(initialStrength = 1) {
   });
   slider.oninput = () => {
     const value = Number(slider.value);
-    manual();
+    if (!touch) manual();
+    holdAssistance = touch;
     strength = value / 100;
     on = strength > 0;
-    clearMotion();
-    labels();
+    updateSetting();
   };
   el("reset").onclick = () => {
-    mode = "manual";
+    holdAssistance = false;
+    mode = touch ? (mode === "auto" ? "auto" : "paused") : "manual";
     on = false;
     level = "Moderate";
     trails = "Both";
     strength = initialStrength;
     fresh();
+    if (touch) sample();
     render();
     if (spectrumVisible) plot(raw, steady);
   };
@@ -369,6 +384,7 @@ export function stage(initialStrength = 1) {
     else if (mode === "paused") mode = "auto";
     else {
       mode = "auto";
+      holdAssistance = false;
       level = "Moderate";
       trails = "Both";
       on = false;
