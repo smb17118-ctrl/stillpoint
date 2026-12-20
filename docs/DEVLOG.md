@@ -60,3 +60,7 @@ Tightened the saved-settings reader. An unexpected field in a stored object coul
 Enabled the unpacked extension against the deployed project page and verified the near miss there. Captured that actual disclosure for the gallery and film, then moved a schematic cursor tip outside the example control. Regenerated the film, checked the complete stream with a strict decode and read frames every five seconds. The storyboard, lab results and current screenshot inputs are covered by the media digest.
 
 A second timed reading through the rendered story and live site met the self-review threshold. The sceptic's pass and both sets of reading notes are in [the review record](REVIEW.md). They are editorial observations only. There was no independent user study.
+## December 19 · Handoff freeze
+Verified the package builder at d72b53e in a fresh full Git clone. The clone started with no dependencies. A clean npm installation from the local package cache, npm run verify and npm run release passed. The regenerated submission ZIP, extension, standalone HTML, caption file and film matched their source checkout checksums with no tracked changes. This checks the archived analysis and validation replay. The registered holdout experiment was not repeated.
+
+The handoff includes separate upload fields to avoid pasting instructions or personal markers into the story. The user will decide whether to submit, confirm eligibility and contribution statements, try the pointer personally and handle all external accounts. There are no pilot findings or author audio to report.

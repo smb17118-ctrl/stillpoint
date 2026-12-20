@@ -1,16 +1,16 @@
 # Status
 
 ## Done
-P0 and P1 are implemented. The public demo and its optional Chrome disclosure have been exercised on Pages. Both timed readings, claim review and final visual inspection are complete.
+The required prototype, optional extension and practice tools, study, media and submission kit are complete. The review record documents both timed readings and the sceptical pass. Verification and release packaging passed in a clean full clone. See [the development log](DEVLOG.md) for the checked revision.
 
 ## In progress
-Verify the reviewed submission, prepare checksummed release files and check the complete build from a fresh clone.
+Development is frozen for handoff. The [Actions run](https://github.com/smb17118-ctrl/stillpoint/actions) records the deployment status. Distribution files and checksums belong to the [GitHub release](https://github.com/smb17118-ctrl/stillpoint/releases/latest).
 
 ## Next
-Confirm CI, published files and desktop smoke tests, then hand off to the author.
+Follow the [author checklist](../HUMAN_TODO.ko.md) for the personal walkthrough, account steps, final wording and submission. Keep public materials available through judging and the results announcement.
 
 ## Blockers
-No required build blockers. No human pilot or narration was supplied. The coding model alias is unconfirmed.
+None for the prototype. Eligibility and final submission require the author. No human pilot or voiceover was provided. The coding agent is credited under its verified product name.
 
 ## Questions for the human
-Confirm eligibility, try the deployed interaction, review contributions and handle final submission personally.
+Confirm eligibility, try the deployed interaction and report any lag or unexpected activation. Check the AI credits and personal contributions for accuracy before uploading the video and submitting.
